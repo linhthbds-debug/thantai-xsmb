@@ -12,6 +12,8 @@ import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import org.json.JSONObject;
 import java.io.ByteArrayOutputStream;
+import java.io.File;
+import java.io.FileOutputStream;
 import java.io.InputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
@@ -21,6 +23,43 @@ import java.util.regex.Pattern;
 
 public class MainActivity extends Activity {
     private WebView web;
+    static final String WEB_URL = "https://raw.githubusercontent.com/linhthbds-debug/thantai-xsmb/main/app/src/main/assets/index.html";
+    static final String MARK = "<!--thantai-web-->";
+    private String current = "";
+
+    private File cacheFile() { return new File(getFilesDir(), "web-index.html"); }
+
+    private String loadHtml() {
+        try {
+            File f = cacheFile();
+            if (f.exists()) {
+                String c = readAll(new java.io.FileInputStream(f));
+                if (c.contains(MARK) && c.length() > 20000) return c;
+            }
+        } catch (Exception e) { }
+        try { return readAll(getAssets().open("index.html")); } catch (Exception e) { return "<p>Lỗi tải giao diện</p>"; }
+    }
+
+    private void show(String html) {
+        current = html;
+        web.loadDataWithBaseURL("file:///android_asset/", html, "text/html", "UTF-8", null);
+    }
+
+    private void checkWebUpdate() {
+        new Thread(new Runnable() { public void run() {
+            try {
+                HttpURLConnection c = (HttpURLConnection) new URL(WEB_URL + "?t=" + System.currentTimeMillis()).openConnection();
+                c.setConnectTimeout(10000); c.setReadTimeout(20000);
+                c.setUseCaches(false);
+                if (c.getResponseCode() != 200) return;
+                final String html = readAll(c.getInputStream());
+                if (!html.contains(MARK) || html.length() < 20000 || html.equals(current)) return;
+                FileOutputStream o = new FileOutputStream(cacheFile());
+                o.write(html.getBytes("UTF-8")); o.close();
+                runOnUiThread(new Runnable() { public void run() { show(html); } });
+            } catch (Exception e) { }
+        } }).start();
+    }
 
     @Override
     protected void onCreate(Bundle b) {
@@ -36,13 +75,14 @@ public class MainActivity extends Activity {
             @Override
             public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
                 Uri u = r.getUrl();
-                if ("file".equals(u.getScheme())) return false;
+                if ("file".equals(u.getScheme()) || "about".equals(u.getScheme())) return false;
                 try { startActivity(new Intent(Intent.ACTION_VIEW, u)); } catch (Exception e) { }
                 return true;
             }
         });
         setContentView(web);
-        web.loadUrl("file:///android_asset/index.html");
+        show(loadHtml());
+        checkWebUpdate();
     }
 
     @Override
@@ -65,6 +105,11 @@ public class MainActivity extends Activity {
     }
 
     class Bridge {
+        @JavascriptInterface
+        public int versionCode() {
+            try { return getPackageManager().getPackageInfo(getPackageName(), 0).versionCode; } catch (Exception e) { return 0; }
+        }
+
         @JavascriptInterface
         public String readAsset(String name) {
             try { return readAll(getAssets().open(name)); } catch (Exception e) { return ""; }

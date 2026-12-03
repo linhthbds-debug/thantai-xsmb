@@ -1,3 +1,4 @@
+<!--thantai-web-->
 <!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Thần Tài</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -508,6 +509,12 @@ async function onUpdate(){
     msg(add?`Đã thêm ${add} kỳ mới. Dữ liệu tới ${fmt(D[N-1].d)}.`:`Kho đã mới nhất (tới ${fmt(D[N-1].d)}). Kỳ vừa quay có thể chưa có, hãy dán link trang kết quả.`);
   }catch(e){msg('Không cập nhật được: '+esc(e.message||'lỗi mạng'))}
 }
+async function checkApk(){
+  try{const v=JSON.parse(await nget('https://raw.githubusercontent.com/linhthbds-debug/thantai-xsmb/main/version.json?t='+Date.now()));
+    const cur=window.Android.versionCode?window.Android.versionCode():0;
+    if(v&&v.versionCode>cur&&/^https:\/\/github\.com\//.test(v.apk||''))msg(`Có bản app Thần Tài mới (${esc(v.versionName||'')}). <a href="${esc(v.apk)}">Bấm để tải về</a>, rồi mở file để cài đè, không cần gỡ app.`);
+  }catch(e){}
+}
 let pending=null;
 function onParse(){
   const p=parseText($('#pasteText').value||'');const o=$('#pasteOut');
@@ -536,6 +543,7 @@ async function load(){
   $('#loading').hidden=true;setup();
   st.tab=location.hash.slice(1)||'du-doan';refreshAll();
   if(NATIVE&&ls.get('xsmb_upd')!==todayVN())setTimeout(onUpdate,800);
+  if(NATIVE)setTimeout(checkApk,2500);
   try{db=await window.claude?.use?.('db')}catch(e){db=null}
   if(db){
     const tm=setTimeout(()=>{},10000);
