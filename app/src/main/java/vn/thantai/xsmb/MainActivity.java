@@ -45,19 +45,22 @@ public class MainActivity extends Activity {
         web.loadDataWithBaseURL("file:///android_asset/", html, "text/html", "UTF-8", null);
     }
 
-    private void checkWebUpdate() {
+    private void checkWebUpdate() { checkWebUpdate(0); }
+
+    private void checkWebUpdate(final int cb) {
         new Thread(new Runnable() { public void run() {
             try {
                 HttpURLConnection c = (HttpURLConnection) new URL(WEB_URL + "?t=" + System.currentTimeMillis()).openConnection();
                 c.setConnectTimeout(10000); c.setReadTimeout(20000);
                 c.setUseCaches(false);
-                if (c.getResponseCode() != 200) return;
+                if (c.getResponseCode() != 200) { if (cb > 0) reply(cb, false, "http " + c.getResponseCode()); return; }
                 final String html = readAll(c.getInputStream());
-                if (!html.contains(MARK) || html.length() < 20000 || html.equals(current)) return;
+                if (!html.contains(MARK) || html.length() < 20000) { if (cb > 0) reply(cb, false, "bad"); return; }
+                if (html.equals(current)) { if (cb > 0) reply(cb, true, "latest"); return; }
                 FileOutputStream o = new FileOutputStream(cacheFile());
                 o.write(html.getBytes("UTF-8")); o.close();
                 runOnUiThread(new Runnable() { public void run() { show(html); } });
-            } catch (Exception e) { }
+            } catch (Exception e) { if (cb > 0) reply(cb, false, String.valueOf(e.getMessage())); }
         } }).start();
     }
 
@@ -105,6 +108,14 @@ public class MainActivity extends Activity {
     }
 
     class Bridge {
+        @JavascriptInterface
+        public void checkUpdate(int cb) { checkWebUpdate(cb); }
+
+        @JavascriptInterface
+        public String versionName() {
+            try { return getPackageManager().getPackageInfo(getPackageName(), 0).versionName; } catch (Exception e) { return ""; }
+        }
+
         @JavascriptInterface
         public int versionCode() {
             try { return getPackageManager().getPackageInfo(getPackageName(), 0).versionCode; } catch (Exception e) { return 0; }

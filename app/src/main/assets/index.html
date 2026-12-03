@@ -105,7 +105,7 @@ td.n{font-weight:800;font-size:17px}
 <p class="sub" id="sub">Đang tải dữ liệu kết quả xổ số miền Bắc…</p>
 <form id="linkForm" autocomplete="off">
 <input id="url" type="url" inputmode="url" placeholder="Dán link trang kết quả, ví dụ https://ketqua16.net" aria-label="Link trang kết quả xổ số">
-<button class="btn" type="submit">Tải từ link</button><button class="btn ghost2" id="updBtn" type="button">Cập nhật kho</button>
+<button class="btn" type="submit">Tải từ link</button><button class="btn ghost2" id="updBtn" type="button">Cập nhật kho</button><button class="btn ghost2" id="appUpd" type="button">Cập nhật app</button>
 </form>
 <div id="linkMsg" hidden></div>
 </div></header>
@@ -206,7 +206,7 @@ td.n{font-weight:800;font-size:17px}
 </div>
 </section>
 
-<p class="disc">Kết quả xổ số là ngẫu nhiên. Mọi con số ở đây chỉ mô tả dữ liệu quá khứ của XSMB và không đảm bảo trúng thưởng. Mục “Kiểm chứng” cho thấy cách chọn này trong quá khứ hơn hay kém chọn bừa bao nhiêu. Nguồn kho dữ liệu: bộ dữ liệu công khai vietnam-lottery-xsmb-analysis trên GitHub (tự cập nhật mỗi ngày khi có mạng), cộng các kỳ tải từ link bạn dán.</p>
+<p class="disc">Kết quả xổ số là ngẫu nhiên. Mọi con số ở đây chỉ mô tả dữ liệu quá khứ của XSMB và không đảm bảo trúng thưởng. Mục “Kiểm chứng” cho thấy cách chọn này trong quá khứ hơn hay kém chọn bừa bao nhiêu. <span id="verTxt"></span>Nguồn kho dữ liệu: bộ dữ liệu công khai vietnam-lottery-xsmb-analysis trên GitHub (tự cập nhật mỗi ngày khi có mạng), cộng các kỳ tải từ link bạn dán.</p>
 </div></main>
 
 <script>
@@ -441,6 +441,7 @@ function setup(){
   $('#linkForm').onsubmit=onLink;
   $('#parseBtn').onclick=onParse;
   $('#updBtn').onclick=onUpdate;
+  $('#appUpd').onclick=onAppUpd;
   $('#closePaste').onclick=()=>{$('#paste').hidden=true};
 }
 function syncChips(){document.querySelectorAll('#kChips .chip').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.k===st.K))}
@@ -509,6 +510,12 @@ async function onUpdate(){
     msg(add?`Đã thêm ${add} kỳ mới. Dữ liệu tới ${fmt(D[N-1].d)}.`:`Kho đã mới nhất (tới ${fmt(D[N-1].d)}). Kỳ vừa quay có thể chưa có, hãy dán link trang kết quả.`);
   }catch(e){msg('Không cập nhật được: '+esc(e.message||'lỗi mạng'))}
 }
+function onAppUpd(){
+  if(!NATIVE||!window.Android.checkUpdate){msg('Bản app này chưa có nút cập nhật. Hãy cài file APK mới nhất.');return}
+  msg('Đang kiểm tra bản mới…');
+  const id=++cbn;cbs[id]=(ok,t)=>{if(ok&&t==='latest')msg('App đang là bản mới nhất'+(window.Android.versionName?' ('+esc(window.Android.versionName())+')':'')+'.');else if(!ok)msg('Chưa kết nối được máy chủ cập nhật. Kiểm tra mạng rồi thử lại.');checkApk()};
+  window.Android.checkUpdate(id);
+}
 async function checkApk(){
   try{const v=JSON.parse(await nget('https://raw.githubusercontent.com/linhthbds-debug/thantai-xsmb/main/version.json?t='+Date.now()));
     const cur=window.Android.versionCode?window.Android.versionCode():0;
@@ -544,6 +551,7 @@ async function load(){
   st.tab=location.hash.slice(1)||'du-doan';refreshAll();
   if(NATIVE&&ls.get('xsmb_upd')!==todayVN())setTimeout(onUpdate,800);
   if(NATIVE)setTimeout(checkApk,2500);
+  try{if(NATIVE&&window.Android.versionName)$('#verTxt').textContent='Thần Tài phiên bản '+window.Android.versionName()+'. '}catch(e){}
   try{db=await window.claude?.use?.('db')}catch(e){db=null}
   if(db){
     const tm=setTimeout(()=>{},10000);
