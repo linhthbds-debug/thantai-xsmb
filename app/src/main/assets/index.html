@@ -146,6 +146,10 @@ td.n{font-weight:800;font-size:17px}
 <div><div class="board" id="pBoard"></div><div class="legend"><span>Thấp</span><i></i><span>Cao</span><span>· viền vàng là dàn 10 số</span></div><div class="detail" id="pDetail"></div></div>
 <div class="panel"><h3 id="danTitle">Dàn 10 số</h3><div class="bars" id="dan"></div><p class="lbl" style="margin:10px 0 0">Vạch đen là mức của một số bất kỳ.</p></div>
 </div>
+<div class="panel" style="margin-top:22px"><h3>Dàn theo tỷ lệ “có ít nhất 1 số về”</h3>
+<p class="note" style="margin-bottom:8px">Muốn ngày mai có ít nhất một số trong dàn về với tỷ lệ bao nhiêu?</p>
+<div class="chips" id="goalChips"></div><div id="goalOut" style="margin-top:12px"></div>
+<div class="scroll" style="margin-top:10px"><table><thead><tr><th>Cỡ dàn</th><th>App (300 kỳ)</th><th>Chọn bừa</th></tr></thead><tbody id="goalT"></tbody></table></div></div>
 <div class="days" id="days"></div>
 <div class="check" id="check"></div>
 </section>
@@ -194,6 +198,21 @@ td.n{font-weight:800;font-size:17px}
 <h3 style="margin-top:22px">Nhật ký 30 kỳ gần nhất</h3>
 <div class="scroll"><table><thead><tr><th>Ngày</th><th>Dàn 10 số đã dự đoán</th><th>Trúng</th><th>Bừa</th></tr></thead><tbody id="logT"></tbody></table></div>
 <p class="note" style="margin-top:12px" id="lHonest"></p>
+<h3 style="margin-top:22px">Kết quả nghiên cứu: 12 cách chọn số trên 1.500 kỳ (12/2022 đến 12/2026)</h3>
+<p class="note">Mỗi cách chỉ dùng dữ liệu trước ngày quay để chọn 10 số. Chọn bừa trung bình trúng 2,38/10. “Độ tin” trên 2 mới bắt đầu đáng chú ý, và không cách nào đạt mức đó.</p>
+<div class="scroll"><table><thead><tr><th>Cách chọn</th><th>Trúng / 10</th><th>Độ tin</th><th>Dàn 5 có số về</th></tr></thead><tbody>
+<tr><td>Nhịp gan</td><td>2,43</td><td>+1,6</td><td>76%</td></tr>
+<tr><td>Cùng thứ trong tuần</td><td>2,41</td><td>+0,9</td><td>75%</td></tr>
+<tr><td>Nóng 90 / 365 kỳ</td><td>2,40</td><td>+0,7</td><td>74–76%</td></tr>
+<tr><td>Gan lâu nhất</td><td>2,40</td><td>+0,5</td><td>75%</td></tr>
+<tr><td>Lô vừa về</td><td>2,40</td><td>+0,5</td><td>75%</td></tr>
+<tr><td>Lô rơi hôm trước</td><td>2,39</td><td>+0,4</td><td>74%</td></tr>
+<tr><td>Nóng 30 kỳ</td><td>2,39</td><td>+0,3</td><td>77%</td></tr>
+<tr><td>Lạnh 90 kỳ</td><td>2,38</td><td>+0,1</td><td>74%</td></tr>
+<tr><td>Hồi quy học máy (8 đặc trưng)</td><td>2,36</td><td>−0,6</td><td>75%</td></tr>
+<tr><td>Bạc nhớ</td><td>2,31</td><td>−2,0</td><td>73%</td></tr>
+<tr><td>Chọn bừa (lý thuyết)</td><td>2,38</td><td>0</td><td>74%</td></tr>
+</tbody></table></div>
 </section>
 
 <section id="ket-qua" hidden>
@@ -288,11 +307,11 @@ function learn(){
   for(let i=0;i<s;i++)for(let x=0;x<100;x++)if(AP[i*100+x])last[x]=i;
   let wt=[.25,.25,.25,.25];const log=[],eta=.12;
   for(let i=s;i<N;i++){
-    const cs=comps(i,D[i].wd,0,last),sc=mix(cs,wt),top=rank(sc).slice(0,10);
+    const cs=comps(i,D[i].wd,0,last),sc=mix(cs,wt),r20=rank(sc).slice(0,20),top=r20.slice(0,10);
     let h=0;for(const x of top)h+=AP[i*100+x];
     let a=0;for(let x=0;x<100;x++)a+=AP[i*100+x];
     const hm=cs.map(c=>{let q=0;for(const x of rank(c).slice(0,10))q+=AP[i*100+x];return q});
-    log.push({i,top,h,exp:a/10,wt:wt.slice(),hm});
+    log.push({i,top,r20,h,exp:a/10,wt:wt.slice(),hm});
     const mean=hm.reduce((p,q)=>p+q,0)/4;
     wt=wt.map((v,m)=>v*Math.exp(eta*(hm[m]-mean)));let z=wt.reduce((p,q)=>p+q,0);
     wt=wt.map(v=>.92*v/z+.02);
@@ -347,10 +366,20 @@ function renderPredict(){
     <div class="lbl">Lô mạnh</div><div class="nums">${t5.slice(0,5).map(x=>`<span class="num">${pad(x)}<small>${pct(d.sc[x])}</small></span>`).join('')}</div>
     <div class="lbl">Đề tham khảo</div><div class="nums">${dt.map(x=>`<span class="num de">${pad(x)}<small>${pct(de[x])}</small></span>`).join('')}</div>
     <div class="lbl">Xiên 2</div><div class="nums">${pairs.slice(0,3).map(p=>`<span class="num">${pad(p.u)}-${pad(p.v)}<small>${p.c} lần</small></span>`).join('')}</div></div>`}).join('');
+  renderGoal(days[0]);
   const bt=backtest();
   $('#check').innerHTML=`<h3>Kiểm chứng ${bt.R} kỳ gần nhất</h3><div class="row" style="gap:28px"><div><div class="big">${bt.hits.toFixed(2)}/10</div><div class="lbl">số trúng mỗi ngày nếu theo dàn này</div></div><div><div class="big">${bt.exp.toFixed(2)}/10</div><div class="lbl">nếu chọn bừa 10 số</div></div><div><div class="big">${bt.best}/10</div><div class="lbl">ngày trúng nhiều nhất</div></div></div><p class="note" style="margin:10px 0 0">${Math.abs(bt.hits-bt.exp)<.3?'Hai con số gần như bằng nhau: đúng như kỳ vọng với một trò chơi ngẫu nhiên.':'Chênh lệch này vẫn nằm trong dao động ngẫu nhiên thường gặp, không nên coi là lợi thế.'} Mỗi lô có khoảng ${pct(BASE)} khả năng về trong một ngày.</p>`;
 }
 
+function renderGoal(d0){
+  const log=learn().log,n=log.length,rate=k=>{let c=0;for(const r of log){for(let q=0;q<k;q++)if(AP[r.i*100+r.r20[q]]){c++;break}}return c/n},th=k=>1-(1-BASE)**k;
+  const G=st.goal||60;$('#goalChips').innerHTML=[50,60,70,80,90].map(g=>`<button class="chip" type="button" data-g="${g}" aria-pressed="${g===G}">${g}%</button>`).join('');
+  $('#goalChips').onclick=e=>{const b=e.target.closest('.chip');if(b){st.goal=+b.dataset.g;renderGoal(d0)}};
+  let K=20;for(let k=1;k<=20;k++)if(rate(k)>=G/100&&th(k)>=G/100-.02){K=k;break}
+  const top=rank(d0.sc).slice(0,K);
+  $('#goalOut').innerHTML=`<div>Cần dàn <b>${K} số</b> cho ${fmt(d0.t)}:</div><div class="nums">${top.map(x=>`<span class="num">${pad(x)}</span>`).join('')}</div><div class="lbl">300 kỳ gần nhất: dàn ${K} số của app có ít nhất 1 số về ${pct(rate(K))} số ngày; chọn bừa ${K} số được khoảng ${pct(th(K))}. Dàn càng to càng dễ có số về, nhưng tiền vào cũng tăng theo số lượng số.</div>`;
+  $('#goalT').innerHTML=[1,2,3,4,5,6,8,10,12,15,20].map(k=>`<tr><td>${k} số</td><td>${pct(rate(k))}</td><td>${pct(th(k))}</td></tr>`).join('');
+}
 function renderFreq(){
   const W=Math.min(st.W,N),C=new Float64Array(100);for(let x=0;x<100;x++)C[x]=CUM[N*100+x]-CUM[(N-W)*100+x];
   const r=rank(C);$('#fTitle').textContent='Tần suất lô '+W+' kỳ gần nhất: '+pad(r[0])+' về nhiều nhất';
