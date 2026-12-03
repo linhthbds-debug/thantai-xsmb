@@ -1,0 +1,31 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'vn.thantai.xsmb'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'vn.thantai.xsmb'
+        minSdk 21
+        targetSdk 34
+        versionCode 1
+        versionName '1.0'
+    }
+    signingConfigs {
+        release {
+            def ks = System.getenv('KS_FILE')
+            if (ks) {
+                storeFile file(ks)
+                storePassword System.getenv('KS_PASS')
+                keyAlias 'thantai'
+                keyPassword System.getenv('KS_PASS')
+            }
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig System.getenv('KS_FILE') ? signingConfigs.release : signingConfigs.debug
+        }
+    }
+    androidResources { noCompress 'csv' }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_1_8; targetCompatibility JavaVersion.VERSION_1_8 }
+}

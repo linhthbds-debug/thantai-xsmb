@@ -1,0 +1,552 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Thần Tài</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday tool, numbers first
+   IDEA the printed red XSMB result slip, turned into a statistics desk
+   PICTURE a 10x10 board of 00-99 heated by probability, top picks ringed
+   COLOUR paper white ground, lottery red field, ink, gold accent for picks
+   TYPE Be Vietnam Pro 800 for titles and numbers, 400 for text
+   LAYOUT red header with link bar; tabs; board left + ranked list right on laptop, stacked on phone */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141011);--ink:light-dark(#1d1415,#f4ecea);--mut:light-dark(#6c5b5c,#b7a6a6);--red:light-dark(#c8102e,#ff4d5e);--redk:light-dark(#a00d24,#c8102e);--gold:light-dark(#e0a100,#ffc83d);--card:light-dark(#fbf4f2,#1f1819);--line:light-dark(#ecdcd9,#3a2d2e);--cell:light-dark(#f6eceb,#251c1d);--ok:light-dark(#1d7a46,#5fd08f)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+.band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--redk);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 22px);padding-bottom:18px}
+h1{font-size:clamp(30px,6vw,46px);line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:800}
+.sub{margin:6px 0 14px;color:#ffe3e6;font-size:15px}
+.brand{display:flex;gap:14px;align-items:center}.brand img{width:72px;height:72px;border-radius:18px;box-shadow:0 0 0 3px #ffd34d}.tag{color:#ffe3e6;font-weight:600;font-size:15px}
+#linkForm{display:flex;gap:8px;flex-wrap:wrap}
+#url{flex:1 1 220px;font:inherit;font-size:16px;padding:11px 14px;border-radius:12px;border:2px solid #ffffff55;background:#fff;color:#1d1415}
+button,select,input[type=date]{font:inherit;font-size:16px}
+.btn{padding:10px 18px;min-height:44px;border-radius:12px;border:0;background:var(--gold);color:#241a00;font-weight:800;cursor:pointer}
+.btn.ghost2{background:transparent;color:#fff;border:1.5px solid #ffffff88}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn:focus-visible,.chip:focus-visible,.cell:focus-visible,.tab:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#linkMsg{margin-top:12px;background:#ffffff1f;border-radius:12px;padding:10px 14px;font-size:15px}
+#linkMsg a{color:#fff;font-weight:600}
+#paste{background:var(--card);border-bottom:1px solid var(--line);padding-block:16px}
+#paste textarea{width:100%;min-height:110px;font:inherit;font-size:16px;border-radius:12px;border:1.5px solid var(--line);padding:10px;background:var(--bg);color:var(--ink)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.tab{flex:0 0 auto;border:0;background:none;color:var(--mut);padding:13px 12px;font-weight:600;border-bottom:3px solid transparent;cursor:pointer}
+.tab[aria-selected=true]{color:var(--red);border-color:var(--red)}
+main{padding-block:20px 8px}
+h2{font-size:clamp(22px,4vw,30px);line-height:1.1;letter-spacing:-.02em;margin:0 0 6px;font-weight:800}
+h3{font-size:17px;margin:0 0 8px;font-weight:800}
+.note{color:var(--mut);font-size:14px;margin:0 0 14px}
+.ctrl{display:flex;flex-wrap:wrap;gap:14px 22px;margin:14px 0 18px;align-items:end}
+.ctrl label{display:block;font-size:14px;color:var(--mut);margin-bottom:4px}
+.ctrl select,.ctrl input{padding:9px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{min-width:44px;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-weight:600;cursor:pointer;padding:0 10px}
+.chip[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.two{display:grid;gap:22px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){.two{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}}
+.board{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
+.cell{aspect-ratio:1/1;border:0;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;color:var(--ink);font-weight:800;font-size:clamp(13px,2.6vw,17px);font-variant-numeric:tabular-nums;padding:0;line-height:1.05}
+.cell small{font-weight:400;font-size:11px;opacity:.85}
+.cell.hot{color:#fff}
+.cell.pick{box-shadow:inset 0 0 0 3px var(--gold)}
+.cell.sel{outline:3px solid var(--ink);outline-offset:1px}
+@media(max-width:520px){.cell small{display:none}}
+.legend{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mut);margin-top:10px}
+.legend i{flex:1;height:10px;border-radius:5px;background:linear-gradient(90deg,var(--cell),var(--red))}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.bars{display:grid;gap:6px}
+.bar{display:grid;grid-template-columns:2.4em minmax(0,1fr) max-content;gap:10px;align-items:center;font-variant-numeric:tabular-nums}
+.bar b{font-size:18px}
+.bar .t{height:22px;background:var(--cell);border-radius:6px;position:relative;overflow:hidden}
+.bar .t span{position:absolute;inset:0 auto 0 0;background:var(--red);border-radius:6px}
+.bar .t em{position:absolute;top:0;bottom:0;width:2px;background:var(--ink);opacity:.6}
+.bar .v{font-size:14px;white-space:nowrap;text-align:right;min-width:6.5em}
+.days{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));margin-top:22px}
+.day h3{display:flex;justify-content:space-between;gap:8px}
+.day h3 span{color:var(--mut);font-weight:400;font-size:14px}
+.nums{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}
+.num{background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:4px 9px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.num small{font-weight:400;color:var(--mut);font-size:13px;margin-left:3px}
+.num.de{border-color:var(--red);color:var(--red)}
+.lbl{font-size:13px;color:var(--mut)}
+.check{margin-top:22px;border-left:4px solid var(--gold);padding:12px 16px;background:var(--card);border-radius:0 12px 12px 0}
+.big{font-size:30px;font-weight:800;letter-spacing:-.02em}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}
+th{font-size:14px;color:var(--mut);font-weight:600}
+td.n{font-weight:800;font-size:17px}
+.grid3{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(17em,1fr))}
+.ticket{border:2px solid var(--red);border-radius:14px;overflow:hidden}
+.ticket .hd{background:var(--red);color:#fff;text-align:center;font-weight:800;padding:10px;font-size:18px}
+.ticket table td{text-align:center;font-weight:800;font-size:clamp(16px,4vw,21px);padding:7px 4px;border:1px solid var(--line)}
+.ticket table td.p{color:var(--red);font-size:14px;font-weight:600;width:22%}
+.ticket .db{color:var(--red);font-size:clamp(22px,6vw,28px)}
+.dd td:first-child{font-weight:800;color:var(--red);width:2.5em}
+.detail{margin-top:12px;min-height:3.2em}
+.hit{background:var(--red);color:#fff;border-radius:6px;padding:0 4px}
+.miss{color:var(--mut)}
+.fig{position:relative}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.disc{margin-top:26px;padding-block:18px 30px;border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+#loading{padding:40px 0;font-size:17px}
+.okmsg{color:var(--ok);font-weight:600}
+@media(max-width:600px){th,td{padding:7px 6px}table{font-size:14px}}
+</style>
+
+</head><body>
+<header class="band"><div class="wrap">
+<div class="brand"><img src="thantai.svg" alt="" width="72" height="72"><div><h1>Thần Tài</h1><div class="tag">Thống kê xổ số miền Bắc</div></div></div>
+<p class="sub" id="sub">Đang tải dữ liệu kết quả xổ số miền Bắc…</p>
+<form id="linkForm" autocomplete="off">
+<input id="url" type="url" inputmode="url" placeholder="Dán link trang kết quả, ví dụ https://ketqua16.net" aria-label="Link trang kết quả xổ số">
+<button class="btn" type="submit">Tải từ link</button><button class="btn ghost2" id="updBtn" type="button">Cập nhật kho</button>
+</form>
+<div id="linkMsg" hidden></div>
+</div></header>
+
+<section id="paste" class="band" hidden><div class="wrap">
+<h3>Thêm kỳ mới bằng cách dán nội dung trang</h3>
+<p class="note">Mở trang kết quả, chọn tất cả, sao chép, rồi dán vào đây. App tự nhận ngày và 27 giải.</p>
+<textarea id="pasteText" aria-label="Nội dung trang kết quả"></textarea>
+<div class="row" style="margin-top:10px">
+<label class="lbl" for="pasteDate">Ngày quay</label><input id="pasteDate" type="date" style="padding:8px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)">
+<button class="btn" id="parseBtn" type="button">Đọc kết quả</button>
+<button class="btn ghost" id="closePaste" type="button">Đóng</button>
+</div>
+<div id="pasteOut" class="detail"></div>
+</div></section>
+
+<nav class="band"><div class="wrap tabs" role="tablist">
+<button class="tab" role="tab" data-t="du-doan">Dự đoán</button>
+<button class="tab" role="tab" data-t="tan-suat">Tần suất</button>
+<button class="tab" role="tab" data-t="lo-gan">Lô gan</button>
+<button class="tab" role="tab" data-t="cap-so">Cặp số</button>
+<button class="tab" role="tab" data-t="tu-hoc">Tự học</button>
+<button class="tab" role="tab" data-t="ket-qua">Kết quả</button>
+</div></nav>
+
+<main class="band"><div class="wrap">
+<div id="loading">Đang tải kho dữ liệu XSMB…</div>
+
+<section id="du-doan" hidden>
+<h2 id="pdTitle">Gợi ý lô cho những ngày tới</h2>
+<p class="note">Điểm số trộn 4 cách tính: tần suất gần đây, cùng thứ trong tuần, nhịp gan và bạc nhớ. Trọng số tự điều chỉnh sau mỗi kỳ (xem mục Tự học). Đây là thống kê quá khứ, không phải lời hứa trúng.</p>
+<div class="ctrl">
+<div><label for="start">Ngày bắt đầu</label><input id="start" type="date"></div>
+<div><label>Số ngày dự đoán</label><div class="chips" id="kChips"></div></div>
+<div><label for="win1">Dữ liệu gần nhất</label><select id="win1" class="win"></select></div>
+</div>
+<div class="two">
+<div><div class="board" id="pBoard"></div><div class="legend"><span>Thấp</span><i></i><span>Cao</span><span>· viền vàng là dàn 10 số</span></div><div class="detail" id="pDetail"></div></div>
+<div class="panel"><h3 id="danTitle">Dàn 10 số</h3><div class="bars" id="dan"></div><p class="lbl" style="margin:10px 0 0">Vạch đen là mức của một số bất kỳ.</p></div>
+</div>
+<div class="days" id="days"></div>
+<div class="check" id="check"></div>
+</section>
+
+<section id="tan-suat" hidden>
+<h2 id="fTitle">Tần suất lô</h2>
+<p class="note">Số ngày mỗi lô về (2 số cuối của 27 giải). Chạm vào một số để xem chi tiết.</p>
+<div class="ctrl"><div><label for="win2">Dữ liệu gần nhất</label><select id="win2" class="win"></select></div></div>
+<div class="two">
+<div><div class="board" id="fBoard"></div><div class="legend"><span>Ít</span><i></i><span>Nhiều</span></div><div class="detail" id="fDetail"></div></div>
+<div class="grid3">
+<div class="panel"><h3>Đầu lô</h3><div class="bars" id="dau"></div></div>
+<div class="panel"><h3>Đuôi lô</h3><div class="bars" id="duoi"></div></div>
+</div>
+</div>
+<div class="panel" style="margin-top:22px"><h3>Đề về nhiều nhất (2 số cuối giải đặc biệt)</h3><div class="nums" id="deTop"></div></div>
+</section>
+
+<section id="lo-gan" hidden>
+<h2>Lô gan</h2>
+<p class="note">Số kỳ liên tiếp một lô chưa về, so với kỷ lục gan của chính nó từ 2005.</p>
+<div class="grid3">
+<div class="scroll"><table><thead><tr><th>Lô</th><th>Gan hiện tại</th><th>Gan kỷ lục</th><th>Về lần cuối</th></tr></thead><tbody id="ganT"></tbody></table></div>
+<div class="panel"><h3>Đề gan</h3><div class="scroll"><table><thead><tr><th>Đề</th><th>Chưa về</th><th>Lần cuối</th></tr></thead><tbody id="deGanT"></tbody></table></div></div>
+</div>
+</section>
+
+<section id="cap-so" hidden>
+<h2>Cặp số và dãy số</h2>
+<p class="note">Cặp hay về cùng ngày (xiên 2), cặp lộn, và bạc nhớ: những lô hay về ngày hôm sau khi các lô của kỳ mới nhất xuất hiện.</p>
+<div class="ctrl"><div><label for="win3">Dữ liệu gần nhất</label><select id="win3" class="win"></select></div></div>
+<div class="grid3">
+<div class="scroll"><h3>Xiên 2 về cùng ngày nhiều nhất</h3><table><thead><tr><th>Cặp</th><th>Số ngày</th><th>Ngẫu nhiên</th><th>Gấp</th></tr></thead><tbody id="pairT"></tbody></table></div>
+<div class="scroll"><h3>Cặp lộn về cùng ngày</h3><table><thead><tr><th>Cặp</th><th>Số ngày</th><th>Lần cuối</th></tr></thead><tbody id="lonT"></tbody></table></div>
+<div class="panel"><h3 id="bnTitle">Bạc nhớ ngày mai</h3><div class="bars" id="bn"></div></div>
+</div>
+</section>
+
+<section id="tu-hoc" hidden>
+<h2 id="lTitle">Tự học sau mỗi kỳ quay</h2>
+<p class="note">Sau mỗi kỳ, app so dàn 10 số đã dự đoán với kết quả thật, chấm điểm từng cách tính, rồi tăng trọng số cho cách vừa trúng nhiều hơn và giảm cho cách trúng ít hơn. Kỳ mới được thêm vào là app học lại ngay.</p>
+<div class="two">
+<div class="panel"><h3>Trọng số hiện tại</h3><div class="bars" id="wBars"></div><p class="lbl" style="margin:10px 0 0" id="wNote"></p></div>
+<div class="panel"><h3 id="accTitle">Độ trúng trung bình 30 kỳ</h3><div class="fig" id="accFig" style="min-height:220px"></div><div class="legend"><span style="color:var(--red);font-weight:700">― App</span><span>- - Chọn bừa</span></div></div>
+</div>
+<h3 style="margin-top:22px">Nhật ký 30 kỳ gần nhất</h3>
+<div class="scroll"><table><thead><tr><th>Ngày</th><th>Dàn 10 số đã dự đoán</th><th>Trúng</th><th>Bừa</th></tr></thead><tbody id="logT"></tbody></table></div>
+<p class="note" style="margin-top:12px" id="lHonest"></p>
+</section>
+
+<section id="ket-qua" hidden>
+<h2>Tra cứu kết quả</h2>
+<div class="ctrl"><div><label for="rDate">Ngày</label><input id="rDate" type="date"></div><div class="row"><button class="btn ghost" id="prevD" type="button">‹ Kỳ trước</button><button class="btn ghost" id="nextD" type="button">Kỳ sau ›</button></div></div>
+<div class="grid3">
+<div class="ticket"><div class="hd" id="rHead"></div><table id="rTable"></table></div>
+<div class="scroll"><table class="dd"><thead><tr><th>Đầu</th><th>Lô tô</th></tr></thead><tbody id="rDau"></tbody></table></div>
+<div class="scroll"><table class="dd"><thead><tr><th>Đuôi</th><th>Lô tô</th></tr></thead><tbody id="rDuoi"></tbody></table></div>
+</div>
+</section>
+
+<p class="disc">Kết quả xổ số là ngẫu nhiên. Mọi con số ở đây chỉ mô tả dữ liệu quá khứ của XSMB và không đảm bảo trúng thưởng. Mục “Kiểm chứng” cho thấy cách chọn này trong quá khứ hơn hay kém chọn bừa bao nhiêu. Nguồn kho dữ liệu: bộ dữ liệu công khai vietnam-lottery-xsmb-analysis trên GitHub (tự cập nhật mỗi ngày khi có mạng), cộng các kỳ tải từ link bạn dán.</p>
+</div></main>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const L=[5,5,5,5,5,5,5,5,5,5,4,4,4,4,4,4,4,4,4,4,3,3,3,2,2,2,2];
+const PR=[['ĐB',1],['Nhất',1],['Nhì',2],['Ba',6],['Tư',4],['Năm',6],['Sáu',3],['Bảy',4]];
+const WD=['Chủ nhật','Thứ hai','Thứ ba','Thứ tư','Thứ năm','Thứ sáu','Thứ bảy'];
+const WINS=[30,60,90,180,365,730];
+const pad=x=>String(x).padStart(2,'0');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const pct=v=>(v*100).toFixed(v<.1?1:0)+'%';
+const vn=n=>n.toLocaleString('vi-VN');
+const split=s=>{const o=[];let p=0;for(const n of L){o.push(s.slice(p,p+n));p+=n}return o};
+const toDate=d=>new Date(Date.UTC(+d.slice(0,4),+d.slice(4,6)-1,+d.slice(6)));
+const fromDate=t=>t.getUTCFullYear()+pad(t.getUTCMonth()+1)+pad(t.getUTCDate());
+const addDays=(d,k)=>{const t=toDate(d);t.setUTCDate(t.getUTCDate()+k);return fromDate(t)};
+const diffDays=(a,b)=>Math.round((toDate(b)-toDate(a))/864e5);
+const fmt=d=>d.slice(6)+'/'+d.slice(4,6)+'/'+d.slice(0,4);
+const iso=d=>d.slice(0,4)+'-'+d.slice(4,6)+'-'+d.slice(6);
+const unIso=s=>s.replace(/-/g,'');
+const todayVN=()=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Ho_Chi_Minh',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()).replace(/-/g,'');
+const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const rank=a=>[...a.keys()].sort((x,y)=>a[y]-a[x]);
+
+const NATIVE=typeof window.Android!=='undefined';
+const cbs={};let cbn=0;window.__nf=(id,ok,t)=>{const f=cbs[id];delete cbs[id];if(f)f(ok,t)};
+const nget=u=>new Promise((res,rej)=>{const id=++cbn;cbs[id]=(ok,t)=>ok?res(t):rej(new Error(t));try{window.Android.httpGet(id,u)}catch(e){delete cbs[id];rej(e)}});
+const htmlText=h=>{h=h.replace(/<(script|style|noscript)[\s\S]*?<\/\1>/gi,' ').replace(/<br\s*\/?>(?=)/gi,' ').replace(/<[^>]+>/g,' ');const ta=document.createElement('textarea');ta.innerHTML=h;return ta.value.replace(/[ \t\r\f\v]+/g,' ')};
+const base={},extra={};
+let D=[],N=0,AP,CUM,HZ,BASE=.24,GAN,db=null;
+const G=60;
+const st={W:90,K:3,start:null,tab:'du-doan',fsel:null,psel:null,ri:0};
+try{const e=JSON.parse(ls.get('xsmb_extra')||'{}');for(const k in e)if(/^\d{8}$/.test(k)&&/^\d{107}$/.test(e[k]))extra[k]=e[k]}catch(e){}
+
+function build(){
+  const all=Object.assign({},base,extra);
+  D=Object.keys(all).sort().map(d=>{const n=split(all[d]);return{d,n,lo:n.map(v=>+v.slice(-2)),wd:toDate(d).getUTCDay()}});
+  N=D.length;AP=new Uint8Array(N*100);CUM=new Int32Array((N+1)*100);
+  D.forEach((r,i)=>{for(const x of r.lo)AP[i*100+x]=1});
+  for(let i=0;i<N;i++)for(let x=0;x<100;x++)CUM[(i+1)*100+x]=CUM[i*100+x]+AP[i*100+x];
+  let s=0;for(let x=0;x<100;x++)s+=CUM[N*100+x];BASE=s/N/100;
+  const lim=Math.max(100,N-200),hit=new Float64Array(G+1),tot=new Float64Array(G+1),last=new Int32Array(100).fill(-1),mx=new Int32Array(100);
+  for(let i=0;i<N;i++)for(let x=0;x<100;x++){
+    if(i<lim&&last[x]>=0){const g=Math.min(G,i-last[x]);tot[g]++;if(AP[i*100+x])hit[g]++}
+    if(AP[i*100+x]){if(last[x]>=0)mx[x]=Math.max(mx[x],i-last[x]-1);last[x]=i}
+  }
+  HZ=new Float64Array(G+1);for(let g=1;g<=G;g++)HZ[g]=(hit[g]+BASE*50)/(tot[g]+50);
+  GAN={last,max:mx.map((m,x)=>Math.max(m,N-1-last[x]))};
+  st.ri=N-1;
+  const nxt=addDays(D[N-1].d,1),td=todayVN();
+  st.start=td>nxt?td:nxt;
+  $('#sub').textContent=vn(N)+' kỳ quay · '+fmt(D[0].d)+' đến '+fmt(D[N-1].d);
+}
+const hz=g=>HZ[Math.min(G,Math.max(1,g))];
+
+const MN=['Tần suất gần đây','Cùng thứ trong tuần','Nhịp gan','Bạc nhớ hôm trước'];
+let WT=[.25,.25,.25,.25],LRN=null,LKEY='';
+function comps(i,w,j,last){
+  const W=Math.min(st.W,i),A=30,pr=new Float64Array(100),pw=new Float64Array(100),ph=new Float64Array(100),pb=new Float64Array(100).fill(BASE),cw=new Float64Array(100);let nw=0;
+  for(let k=i-1;k>=0&&nw<52;k--)if(D[k].wd===w){nw++;for(let x=0;x<100;x++)cw[x]+=AP[k*100+x]}
+  for(let x=0;x<100;x++){
+    const c=CUM[i*100+x]-CUM[(i-W)*100+x];pr[x]=(c+A*BASE)/(W+A);pw[x]=(cw[x]+A*BASE)/(nw+A);
+    const g=last[x]<0?G:i-last[x]+j;ph[x]=hz(g);
+  }
+  if(j===0&&i>=2){
+    const S=[];for(let x=0;x<100;x++)if(AP[(i-1)*100+x])S.push(x);
+    const nx=new Float64Array(100);let n=0;
+    for(let k=Math.max(0,i-731);k<i-1;k++){let m=0;for(const x of S)m+=AP[k*100+x];if(!m)continue;n+=m;const o=(k+1)*100;for(let y=0;y<100;y++)if(AP[o+y])nx[y]+=m}
+    for(let y=0;y<100;y++)pb[y]=(nx[y]+200*BASE)/(n+200);
+  }
+  return[pr,pw,ph,pb];
+}
+function mix(cs,wt){const o=new Float64Array(100);for(let m=0;m<4;m++)for(let x=0;x<100;x++)o[x]+=wt[m]*cs[m][x];return o}
+function scores(i,w,j,last){return mix(comps(i,w,j,last),WT)}
+function learn(){
+  const key=N+':'+st.W+':'+D[N-1].d;if(LRN&&LKEY===key)return LRN;
+  const R=Math.min(300,N-800),s=N-R,last=new Int32Array(100).fill(-1);
+  for(let i=0;i<s;i++)for(let x=0;x<100;x++)if(AP[i*100+x])last[x]=i;
+  let wt=[.25,.25,.25,.25];const log=[],eta=.12;
+  for(let i=s;i<N;i++){
+    const cs=comps(i,D[i].wd,0,last),sc=mix(cs,wt),top=rank(sc).slice(0,10);
+    let h=0;for(const x of top)h+=AP[i*100+x];
+    let a=0;for(let x=0;x<100;x++)a+=AP[i*100+x];
+    const hm=cs.map(c=>{let q=0;for(const x of rank(c).slice(0,10))q+=AP[i*100+x];return q});
+    log.push({i,top,h,exp:a/10,wt:wt.slice(),hm});
+    const mean=hm.reduce((p,q)=>p+q,0)/4;
+    wt=wt.map((v,m)=>v*Math.exp(eta*(hm[m]-mean)));let z=wt.reduce((p,q)=>p+q,0);
+    wt=wt.map(v=>.92*v/z+.02);
+    for(let x=0;x<100;x++)if(AP[i*100+x])last[x]=i;
+  }
+  WT=wt;LKEY=key;LRN={R,log,wt};return LRN;
+}
+function deScores(w){
+  const c=new Float64Array(100),cw=new Float64Array(100);let n=0,nw=0;
+  for(let k=N-1;k>=0&&n<365;k--){n++;c[D[k].lo[0]]++}
+  for(let k=N-1;k>=0&&nw<104;k--)if(D[k].wd===w){nw++;cw[D[k].lo[0]]++}
+  return c.map((v,x)=>.6*(v+.5)/(n+50)+.4*(cw[x]+.5)/(nw+50));
+}
+function pairCounts(W){
+  const P=new Int32Array(10000);
+  for(let i=Math.max(0,N-W);i<N;i++){const s=[];for(let x=0;x<100;x++)if(AP[i*100+x])s.push(x);for(let a=0;a<s.length;a++)for(let b=a+1;b<s.length;b++)P[s[a]*100+s[b]]++}
+  return P;
+}
+function backtest(){
+  const L2=learn().log.slice(-200);let hits=0,exp=0,best=0;
+  for(const r of L2){hits+=r.h;exp+=r.exp;best=Math.max(best,r.h)}
+  return{R:L2.length,hits:hits/L2.length,exp:exp/L2.length,best};
+}
+function heat(v,lo,hi){const t=hi>lo?(v-lo)/(hi-lo):0;return{bg:`color-mix(in oklab,var(--red) ${Math.round(8+t*92)}%,var(--cell))`,hot:t>.55}}
+function board(el,vals,fmtv,picks,sel,onPick){
+  let lo=Infinity,hi=-Infinity;for(const v of vals){lo=Math.min(lo,v);hi=Math.max(hi,v)}
+  el.innerHTML=[...vals].map((v,x)=>{const h=heat(v,lo,hi);return`<button class="cell${h.hot?' hot':''}${picks.has(x)?' pick':''}${sel===x?' sel':''}" data-x="${x}" style="background:${h.bg}" aria-label="Số ${pad(x)}: ${fmtv(v)}">${pad(x)}<small>${fmtv(v)}</small></button>`}).join('');
+  el.onclick=e=>{const b=e.target.closest('.cell');if(b)onPick(+b.dataset.x)};
+}
+function lastSeen(x){const i=GAN.last[x];return i<0?'chưa từng':fmt(D[i].d)}
+function curGan(x){return N-1-GAN.last[x]}
+
+function renderPredict(){
+  learn();
+  const K=st.K,lastD=D[N-1].d,days=[],none=new Float64Array(100).fill(1);
+  for(let k=0;k<K;k++){const t=addDays(st.start,k),w=toDate(t).getUTCDay(),j=Math.max(0,diffDays(addDays(lastD,1),t));const sc=scores(N,w,j,GAN.last);days.push({t,w,sc});for(let x=0;x<100;x++)none[x]*=1-sc[x]}
+  const P=none.map(v=>1-v),baseK=1-(1-BASE)**K,top=rank(P).slice(0,10),picks=new Set(top);
+  $('#pdTitle').textContent=K===1?'Gợi ý lô cho '+WD[days[0].w].toLowerCase()+' '+fmt(days[0].t):'Gợi ý lô '+fmt(days[0].t)+' đến '+fmt(days[K-1].t);
+  board($('#pBoard'),P,pct,picks,st.psel,x=>{st.psel=x;renderPredict()});
+  const x=st.psel;
+  $('#pDetail').innerHTML=x==null?'<span class="lbl">Chạm vào một số để xem vì sao nó được chấm điểm như vậy.</span>':
+    `<b>Lô ${pad(x)}</b>: khả năng về ít nhất 1 lần trong ${K} ngày ước ${pct(P[x])} (mức chung ${pct(baseK)}). Về ${CUM[N*100+x]-CUM[(N-Math.min(st.W,N))*100+x]} ngày trong ${st.W} kỳ gần nhất, đang gan ${curGan(x)} kỳ, lần cuối ${lastSeen(x)}.`;
+  $('#danTitle').textContent='Dàn 10 số cho '+K+' ngày';
+  const mx=P[top[0]];
+  $('#dan').innerHTML=top.map(x=>`<div class="bar"><b>${pad(x)}</b><div class="t"><span style="width:${(P[x]/mx*100).toFixed(1)}%"></span><em style="left:${(baseK/mx*100).toFixed(1)}%"></em></div><div class="v">${pct(P[x])} · gan ${curGan(x)}</div></div>`).join('');
+  const PC=pairCounts(st.W),W=Math.min(st.W,N);
+  $('#days').innerHTML=days.map(d=>{
+    const t5=rank(d.sc).slice(0,8),de=deScores(d.w),dt=rank(de).slice(0,3),pairs=[];
+    for(let a=0;a<8;a++)for(let b=a+1;b<8;b++){const u=Math.min(t5[a],t5[b]),v=Math.max(t5[a],t5[b]),c=PC[u*100+v],e=W*BASE*BASE;pairs.push({u,v,s:d.sc[u]*d.sc[v]*(c+1)/(e+1),c})}
+    pairs.sort((p,q)=>q.s-p.s);
+    return`<div class="panel day"><h3>${fmt(d.t)}<span>${WD[d.w]}</span></h3>
+    <div class="lbl">Lô mạnh</div><div class="nums">${t5.slice(0,5).map(x=>`<span class="num">${pad(x)}<small>${pct(d.sc[x])}</small></span>`).join('')}</div>
+    <div class="lbl">Đề tham khảo</div><div class="nums">${dt.map(x=>`<span class="num de">${pad(x)}<small>${pct(de[x])}</small></span>`).join('')}</div>
+    <div class="lbl">Xiên 2</div><div class="nums">${pairs.slice(0,3).map(p=>`<span class="num">${pad(p.u)}-${pad(p.v)}<small>${p.c} lần</small></span>`).join('')}</div></div>`}).join('');
+  const bt=backtest();
+  $('#check').innerHTML=`<h3>Kiểm chứng ${bt.R} kỳ gần nhất</h3><div class="row" style="gap:28px"><div><div class="big">${bt.hits.toFixed(2)}/10</div><div class="lbl">số trúng mỗi ngày nếu theo dàn này</div></div><div><div class="big">${bt.exp.toFixed(2)}/10</div><div class="lbl">nếu chọn bừa 10 số</div></div><div><div class="big">${bt.best}/10</div><div class="lbl">ngày trúng nhiều nhất</div></div></div><p class="note" style="margin:10px 0 0">${Math.abs(bt.hits-bt.exp)<.3?'Hai con số gần như bằng nhau: đúng như kỳ vọng với một trò chơi ngẫu nhiên.':'Chênh lệch này vẫn nằm trong dao động ngẫu nhiên thường gặp, không nên coi là lợi thế.'} Mỗi lô có khoảng ${pct(BASE)} khả năng về trong một ngày.</p>`;
+}
+
+function renderFreq(){
+  const W=Math.min(st.W,N),C=new Float64Array(100);for(let x=0;x<100;x++)C[x]=CUM[N*100+x]-CUM[(N-W)*100+x];
+  const r=rank(C);$('#fTitle').textContent='Tần suất lô '+W+' kỳ gần nhất: '+pad(r[0])+' về nhiều nhất';
+  board($('#fBoard'),C,v=>v,new Set(r.slice(0,10)),st.fsel,x=>{st.fsel=x;renderFreq()});
+  const x=st.fsel;
+  $('#fDetail').innerHTML=x==null?'<span class="lbl">Viền vàng: 10 lô về nhiều nhất. Trung bình một lô về '+(W*BASE).toFixed(1)+' ngày.</span>':
+    `<b>Lô ${pad(x)}</b>: về ${C[x]} ngày trong ${W} kỳ (trung bình ${(W*BASE).toFixed(1)}). Từ 2005 về ${vn(CUM[N*100+x])} ngày. Gan hiện tại ${curGan(x)} kỳ, kỷ lục ${GAN.max[x]} kỳ. Lần cuối ${lastSeen(x)}.`;
+  const hd=new Float64Array(10),tl=new Float64Array(10);
+  for(let i=N-W;i<N;i++)for(const v of D[i].lo){hd[Math.floor(v/10)]++;tl[v%10]++}
+  const bars=(el,a)=>{const m=Math.max(...a);el.innerHTML=[...a].map((v,d)=>`<div class="bar"><b>${d}</b><div class="t"><span style="width:${(v/m*100).toFixed(1)}%"></span></div><div class="v">${v} lần</div></div>`).join('')};
+  bars($('#dau'),hd);bars($('#duoi'),tl);
+  const dc=new Float64Array(100);for(let i=N-W;i<N;i++)dc[D[i].lo[0]]++;
+  $('#deTop').innerHTML=rank(dc).slice(0,12).filter(x=>dc[x]>0).map(x=>`<span class="num de">${pad(x)}<small>${dc[x]} lần</small></span>`).join('');
+}
+
+function renderGan(){
+  const g=[...Array(100).keys()].sort((a,b)=>curGan(b)-curGan(a)).slice(0,25);
+  $('#ganT').innerHTML=g.map(x=>`<tr><td class="n">${pad(x)}</td><td>${curGan(x)} kỳ</td><td>${GAN.max[x]} kỳ</td><td>${lastSeen(x)}</td></tr>`).join('');
+  const dl=new Int32Array(100).fill(-1);for(let i=0;i<N;i++)dl[D[i].lo[0]]=i;
+  const dg=[...Array(100).keys()].sort((a,b)=>dl[a]-dl[b]).slice(0,15);
+  $('#deGanT').innerHTML=dg.map(x=>`<tr><td class="n">${pad(x)}</td><td>${dl[x]<0?'—':(N-1-dl[x])+' kỳ'}</td><td>${dl[x]<0?'—':fmt(D[dl[x]].d)}</td></tr>`).join('');
+}
+
+function renderPairs(){
+  const W=Math.min(st.W,N),PC=pairCounts(W),e=W*BASE*BASE,idx=rank(PC).slice(0,15);
+  $('#pairT').innerHTML=idx.map(k=>`<tr><td class="n">${pad(Math.floor(k/100))}-${pad(k%100)}</td><td>${PC[k]}</td><td>${e.toFixed(1)}</td><td>×${(PC[k]/e).toFixed(1)}</td></tr>`).join('');
+  const lon=[];for(let a=0;a<10;a++)for(let b=a+1;b<10;b++){const u=a*10+b,v=b*10+a;let c=0,l=-1;for(let i=N-W;i<N;i++)if(AP[i*100+u]&&AP[i*100+v]){c++;l=i}lon.push({u,v,c,l})}
+  lon.sort((p,q)=>q.c-p.c);
+  $('#lonT').innerHTML=lon.slice(0,10).map(p=>`<tr><td class="n">${pad(p.u)}-${pad(p.v)}</td><td>${p.c}</td><td>${p.l<0?'—':fmt(D[p.l].d)}</td></tr>`).join('');
+  const today=new Set(D[N-1].lo),nx=new Float64Array(100);let n=0;
+  for(let i=Math.max(0,N-731);i<N-1;i++){let m=0;for(const x of today)m+=AP[i*100+x];if(!m)continue;n+=m;for(let y=0;y<100;y++)if(AP[(i+1)*100+y])nx[y]+=m}
+  const r=rank(nx).slice(0,10),rate=nx.map(v=>v/n),mx=rate[r[0]];
+  $('#bnTitle').textContent='Bạc nhớ sau kỳ '+fmt(D[N-1].d);
+  $('#bn').innerHTML=r.map(y=>`<div class="bar"><b>${pad(y)}</b><div class="t"><span style="width:${(rate[y]/mx*100).toFixed(1)}%"></span><em style="left:${(BASE/mx*100).toFixed(1)}%"></em></div><div class="v">${pct(rate[y])}</div></div>`).join('')+'<p class="lbl" style="margin:8px 0 0">Tỷ lệ về hôm sau, tính trên 2 năm gần nhất. Vạch đen là mức chung.</p>';
+}
+
+function ticketHTML(n){let k=0,h='';for(const[p,c]of PR){const v=n.slice(k,k+c);k+=c;const rows=c===6?[v.slice(0,3),v.slice(3)]:[v];rows.forEach((r,ri)=>{h+='<tr>'+(ri===0?`<td class="p" rowspan="${rows.length}">${p}</td>`:'')+r.map(x=>`<td${p==='ĐB'?' class="db"':''} colspan="${12/r.length}">${esc(x)}</td>`).join('')+'</tr>'})}return h}
+function renderResult(){
+  const r=D[st.ri];$('#rDate').value=iso(r.d);
+  $('#rHead').textContent=WD[r.wd]+' · '+fmt(r.d);
+  $('#rTable').innerHTML=ticketHTML(r.n);
+  const lo=[...r.lo].sort((a,b)=>a-b),hd=[...Array(10)].map(()=>[]),tl=[...Array(10)].map(()=>[]);
+  for(const v of lo){hd[Math.floor(v/10)].push(pad(v));tl[v%10].push(pad(v))}
+  $('#rDau').innerHTML=hd.map((a,d)=>`<tr><td>${d}</td><td>${a.join(', ')||'—'}</td></tr>`).join('');
+  $('#rDuoi').innerHTML=tl.map((a,d)=>`<tr><td>${d}</td><td>${a.join(', ')||'—'}</td></tr>`).join('');
+  $('#prevD').disabled=st.ri<=0;$('#nextD').disabled=st.ri>=N-1;
+}
+
+function renderLearn(){
+  const L=learn(),log=L.log,wt=L.wt,old=log.length>30?log[log.length-30].wt:log[0].wt,mx=Math.max(...wt);
+  $('#wBars').innerHTML=wt.map((v,m)=>`<div class="bar" style="grid-template-columns:9.5em minmax(0,1fr) max-content"><span>${MN[m]}</span><div class="t"><span style="width:${(v/mx*100).toFixed(1)}%"></span></div><div class="v" style="min-width:5em">${(v*100).toFixed(0)}% <span class="lbl">${v>old[m]+.005?'▲':v<old[m]-.005?'▼':'='}</span></div></div>`).join('');
+  $('#wNote').textContent='Mũi tên so với 30 kỳ trước. Học trên '+L.R+' kỳ gần nhất.';
+  const r30=log.slice(-30);let h=0,e=0;for(const r of r30){h+=r.h;e+=r.exp}
+  $('#accTitle').textContent='Độ trúng trung bình 30 kỳ: app '+(h/r30.length).toFixed(2)+', bừa '+(e/r30.length).toFixed(2);
+  const roll=[],K=30;for(let k=K;k<=log.length;k++){let a=0,b=0;for(let q=k-K;q<k;q++){a+=log[q].h;b+=log[q].exp}roll.push([a/K,b/K])}
+  const s=$('#accFig');const ro=window.__accRO||(window.__accRO=new ResizeObserver(()=>draw()));
+  function draw(){const W=s.clientWidth,H=s.clientHeight;if(!W||!roll.length)return;const ml=34,mb=22,mt=8,mr=8;let lo=Infinity,hi=-Infinity;for(const[a,b]of roll){lo=Math.min(lo,a,b);hi=Math.max(hi,a,b)}lo=Math.floor(lo*2)/2;hi=Math.ceil(hi*2)/2;if(hi===lo)hi=lo+.5;
+    const X=k=>ml+k/(roll.length-1||1)*(W-ml-mr),Y=v=>mt+(1-(v-lo)/(hi-lo))*(H-mt-mb);
+    let g='';for(let v=lo;v<=hi+1e-9;v+=.5)g+=`<line x1="${ml}" x2="${W-mr}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${ml-6}" y="${Y(v)+4}" text-anchor="end" font-size="12" fill="var(--mut)">${v.toFixed(1)}</text>`;
+    const pa=roll.map((r,k)=>X(k).toFixed(1)+','+Y(r[0]).toFixed(1)).join(' '),pb=roll.map((r,k)=>X(k).toFixed(1)+','+Y(r[1]).toFixed(1)).join(' ');
+    const d0=log[K-1]?fmt(D[log[K-1].i].d):'',d1=fmt(D[log[log.length-1].i].d);
+    s.innerHTML=`<svg>${g}<polyline points="${pb}" fill="none" stroke="var(--mut)" stroke-dasharray="5 4" stroke-width="1.5"/><polyline points="${pa}" fill="none" stroke="var(--red)" stroke-width="2.5"/><text x="${ml}" y="${H-5}" font-size="12" fill="var(--mut)">${d0}</text><text x="${W-mr}" y="${H-5}" font-size="12" text-anchor="end" fill="var(--mut)">${d1}</text></svg>`}
+  ro.disconnect();ro.observe(s);draw();
+  $('#logT').innerHTML=log.slice(-30).reverse().map(r=>{const set=new Set(D[r.i].lo);return`<tr><td style="white-space:nowrap">${fmt(D[r.i].d)}</td><td>${r.top.map(x=>set.has(x)?`<span class="hit">${pad(x)}</span>`:`<span class="miss">${pad(x)}</span>`).join(' ')}</td><td><b>${r.h}</b></td><td>${r.exp.toFixed(1)}</td></tr>`}).join('');
+  let ah=0,ae=0;for(const r of log){ah+=r.h;ae+=r.exp}
+  $('#lHonest').textContent=`Nói thật: trên ${log.length} kỳ, app trúng trung bình ${(ah/log.length).toFixed(2)}/10 số mỗi ngày, chọn bừa được ${(ae/log.length).toFixed(2)}/10. Xổ số quay ngẫu nhiên nên việc học chỉ giúp app bám theo cách tính đang “gặp may” gần đây; nó không thể làm dự đoán chính xác hơn thật sự. Số đỏ là số đã về.`;
+}
+const R={'du-doan':renderPredict,'tu-hoc':renderLearn,'tan-suat':renderFreq,'lo-gan':renderGan,'cap-so':renderPairs,'ket-qua':renderResult};
+function show(t){
+  if(!R[t])t='du-doan';st.tab=t;
+  document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));
+  for(const k in R)$('#'+k).hidden=k!==t;
+  document.querySelectorAll('.win').forEach(s=>s.value=st.W);
+  try{R[t]()}catch(e){console.error(e)}
+}
+function setup(){
+  document.querySelectorAll('.win').forEach(s=>{s.innerHTML=WINS.map(w=>`<option value="${w}">${w} kỳ</option>`).join('');s.onchange=()=>{st.W=+s.value;ls.set('xsmb_W',s.value);show(st.tab)}});
+  const sw=+ls.get('xsmb_W');if(WINS.includes(sw))st.W=sw;
+  $('#kChips').innerHTML=[1,2,3,5,7].map(k=>`<button class="chip" data-k="${k}" type="button">${k}</button>`).join('');
+  $('#kChips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;st.K=+b.dataset.k;syncChips();renderPredict()};
+  document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{history.replaceState(null,'','#'+b.dataset.t);show(b.dataset.t)});
+  window.addEventListener('hashchange',()=>show(location.hash.slice(1)));
+  $('#start').onchange=e=>{const v=unIso(e.target.value);const mn=addDays(D[N-1].d,1);if(/^\d{8}$/.test(v)){st.start=v<mn?mn:v;$('#start').value=iso(st.start);renderPredict()}};
+  $('#rDate').onchange=e=>{const v=unIso(e.target.value);let i=D.findIndex(r=>r.d>=v);if(i<0)i=N-1;st.ri=i;renderResult()};
+  $('#prevD').onclick=()=>{if(st.ri>0){st.ri--;renderResult()}};
+  $('#nextD').onclick=()=>{if(st.ri<N-1){st.ri++;renderResult()}};
+  const u=ls.get('xsmb_url');if(u)$('#url').value=u;
+  $('#linkForm').onsubmit=onLink;
+  $('#parseBtn').onclick=onParse;
+  $('#updBtn').onclick=onUpdate;
+  $('#closePaste').onclick=()=>{$('#paste').hidden=true};
+}
+function syncChips(){document.querySelectorAll('#kChips .chip').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.k===st.K))}
+function refreshAll(){
+  build();$('#start').min=iso(addDays(D[N-1].d,1));$('#start').value=iso(st.start);
+  $('#rDate').min=iso(D[0].d);$('#rDate').max=iso(D[N-1].d);syncChips();show(st.tab);
+}
+
+/* ---- link and paste ---- */
+function msg(h){const m=$('#linkMsg');m.hidden=false;m.innerHTML=h}
+async function onLink(e){
+  e.preventDefault();const raw=$('#url').value.trim();let u;
+  try{u=new URL(/^https?:\/\//i.test(raw)?raw:'https://'+raw)}catch(err){msg('Link chưa đúng dạng. Ví dụ: https://ketqua16.net');return}
+  ls.set('xsmb_url',u.href);
+  if(/mien-?nam|mien-?trung|xsmn|xsmt/i.test(u.href)){msg('App hiện thống kê xổ số miền Bắc (XSMB). Link miền Nam hoặc miền Trung chưa được hỗ trợ.');return}
+  msg('Đang tải trang…');
+  if(NATIVE){
+    try{const h=await nget(u.href);const f=parseAll(htmlText(h));const ks=Object.keys(f).sort();
+      if(!ks.length){msg('Đã tải trang nhưng không thấy bảng kết quả XSMB. Thử link trang kết quả miền Bắc, hoặc trang “sổ kết quả 30 ngày”.');return}
+      let add=0;for(const d of ks){if(!base[d]&&!extra[d])add++;if(!base[d])extra[d]=f[d]}
+      ls.set('xsmb_extra',JSON.stringify(extra));refreshAll();
+      msg(`Đọc được ${ks.length} kỳ (${fmt(ks[0])}${ks.length>1?' đến '+fmt(ks[ks.length-1]):''}), thêm mới ${add} kỳ vào thống kê.`);
+    }catch(err){msg('Không tải được trang: '+esc(err.message||'lỗi mạng')+'. Kiểm tra kết nối mạng hoặc link.');}
+    return;
+  }
+  let text=null;
+  try{const c=new AbortController(),t=setTimeout(()=>c.abort(),7000);const r=await fetch(u.href,{signal:c.signal});clearTimeout(t);const h=await r.text();text=new DOMParser().parseFromString(h,'text/html').body.innerText||''}catch(err){text=null}
+  const p=text&&parseText(text);
+  if(p&&p.d){saveDay(p.d,p.s);return}
+  const open=u.protocol==='https:'?` <a href="${esc(u.href)}" target="_blank" rel="noopener">Mở trang</a>, chọn tất cả, sao chép rồi dán vào ô bên dưới.`:'';
+  msg(`Trình duyệt không cho app đọc trực tiếp trang ngoài, nên app dùng kho XSMB có sẵn (${vn(N)} kỳ, mới nhất ${fmt(D[N-1].d)}), Muốn thêm kỳ mới ngay:${open}`);
+  $('#paste').hidden=false;
+}
+function parseAll(t){
+  t=t.replace(/\u00a0/g,' ');
+  const re=/Đặc\s*biệt|Giải\s*ĐB|\bĐB\b|Dac\s*biet/gi;let m,found={},end=0;
+  while((m=re.exec(t))){
+    if(m.index<end)continue;
+    const seg=t.slice(m.index,m.index+3000),rx=/\d+/g;let tk,out=[],k=0,skip=0,last=0;
+    while((tk=rx.exec(seg))){if(k>=27)break;if(tk[0].length===L[k]){out.push(tk[0]);k++;last=tk.index+tk[0].length}else if(++skip>8)break}
+    if(k===27){const before=t.slice(Math.max(0,m.index-400),m.index);const ds=[...before.matchAll(/(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{4})/g)];const dm=ds.pop();
+      if(dm){const d=dm[3]+pad(dm[2])+pad(dm[1]);if(!found[d])found[d]=out.join('')}end=m.index+last}
+  }
+  return found;
+}
+function parseText(t){
+  t=t.replace(/ /g,' ');
+  const re=/Đặc\s*biệt|Giải\s*ĐB|\bĐB\b|Dac\s*biet/gi;let m;
+  while((m=re.exec(t))){
+    const toks=t.slice(m.index,m.index+3000).match(/\d+/g)||[];const out=[];let k=0,skip=0;
+    for(const tk of toks){if(k>=27)break;if(tk.length===L[k]){out.push(tk);k++}else if(++skip>8)break}
+    if(k===27){const before=t.slice(Math.max(0,m.index-400),m.index);const ds=[...before.matchAll(/(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{4})/g)];const dm=ds.pop();
+      return{d:dm?dm[3]+pad(dm[2])+pad(dm[1]):null,s:out.join('')}}
+  }
+  return null;
+}
+async function onUpdate(){
+  if(!NATIVE){msg('Chức năng này chạy trong app Android.');return}
+  msg('Đang cập nhật kho dữ liệu…');
+  try{const t=await nget('https://raw.githubusercontent.com/khiemdoan/vietnam-lottery-xsmb-analysis/main/data/xsmb.csv');
+    const lastD=D[N-1].d;let add=0;
+    for(const line of t.split('\n')){const c=line.trim().split(',');if(c.length!==28||!/^\d{4}-\d{2}-\d{2}$/.test(c[0]))continue;const d=c[0].replace(/-/g,'');if(d<=lastD&&(base[d]||extra[d]))continue;
+      let ok=true;const s=c.slice(1).map((v,i)=>{const n=parseInt(v,10);if(isNaN(n))ok=false;return String(n).padStart(L[i],'0')}).join('');
+      if(ok&&s.length===107&&!base[d]&&!extra[d]){extra[d]=s;add++}}
+    ls.set('xsmb_extra',JSON.stringify(extra));refreshAll();ls.set('xsmb_upd',todayVN());
+    msg(add?`Đã thêm ${add} kỳ mới. Dữ liệu tới ${fmt(D[N-1].d)}.`:`Kho đã mới nhất (tới ${fmt(D[N-1].d)}). Kỳ vừa quay có thể chưa có, hãy dán link trang kết quả.`);
+  }catch(e){msg('Không cập nhật được: '+esc(e.message||'lỗi mạng'))}
+}
+let pending=null;
+function onParse(){
+  const p=parseText($('#pasteText').value||'');const o=$('#pasteOut');
+  if(!p){o.innerHTML='<span class="lbl">Không tìm thấy đủ 27 giải. Hãy sao chép cả phần bảng có chữ “Đặc biệt”.</span>';return}
+  if(p.d)$('#pasteDate').value=iso(p.d);
+  const d=unIso($('#pasteDate').value||'');
+  if(!/^\d{8}$/.test(d)){o.innerHTML='<span class="lbl">Đã đọc được 27 giải. Hãy chọn ngày quay rồi bấm lại.</span>';return}
+  pending={d,s:p.s};
+  o.innerHTML=`<div class="ticket" style="max-width:520px"><div class="hd">${WD[toDate(d).getUTCDay()]} · ${fmt(d)}</div><table>${ticketHTML(split(p.s))}</table></div><div class="row" style="margin-top:10px"><button class="btn" id="saveDay" type="button">Lưu kỳ này</button><span class="lbl">Kiểm tra lại với trang gốc trước khi lưu.</span></div>`;
+  $('#saveDay').onclick=()=>{if(pending)saveDay(pending.d,pending.s)};
+}
+async function saveDay(d,s){
+  if(!/^\d{8}$/.test(d)||!/^\d{107}$/.test(s))return;
+  extra[d]=s;ls.set('xsmb_extra',JSON.stringify(extra));
+  let shared='';
+  if(db){try{await db.doc('days/'+d).set({s,at:Date.now()});shared=' Đã lưu chung cho mọi lần mở app.'}catch(e){shared=' (Lưu trên máy này.)'}}
+  refreshAll();msg(`<span>Đã thêm kỳ ${fmt(d)} vào thống kê.${shared}</span>`);$('#pasteOut').innerHTML='';
+}
+
+/* ---- load ---- */
+async function load(){
+  try{
+    let txt;if(NATIVE){txt=window.Android.readAsset('xsmb.csv')}else{const r=await fetch('xsmb.csv');if(!r.ok)throw new Error(r.status);txt=await r.text()}
+    for(const line of txt.split('\n')){const [d,s]=line.split(',');if(/^\d{8}$/.test(d)&&/^\d{107}$/.test((s||'').trim()))base[d]=s.trim()}
+  }catch(e){$('#loading').textContent='Không tải được kho dữ liệu. Hãy mở lại trang.';return}
+  $('#loading').hidden=true;setup();
+  st.tab=location.hash.slice(1)||'du-doan';refreshAll();
+  if(NATIVE&&ls.get('xsmb_upd')!==todayVN())setTimeout(onUpdate,800);
+  try{db=await window.claude?.use?.('db')}catch(e){db=null}
+  if(db){
+    const tm=setTimeout(()=>{},10000);
+    try{const q=await db.collection('days').get();clearTimeout(tm);let add=0;
+      q.docs.forEach(doc=>{const v=doc.data()||{};if(/^\d{8}$/.test(doc.id)&&typeof v.s==='string'&&/^\d{107}$/.test(v.s)&&!base[doc.id]){extra[doc.id]=v.s;add++}});
+      if(add)refreshAll();
+    }catch(e){clearTimeout(tm)}
+  }
+}
+load();
+}
+</script>
+
+</body></html>

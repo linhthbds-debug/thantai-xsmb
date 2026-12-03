@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<radialGradient id="bg" cx="50%" cy="38%" r="70%"><stop offset="0" stop-color="#e3252f"/><stop offset="1" stop-color="#8e0a17"/></radialGradient>
+<linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe27a"/><stop offset="1" stop-color="#e0a100"/></linearGradient>
+<linearGradient id="robe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d81e2c"/><stop offset="1" stop-color="#a80f1c"/></linearGradient>
+</defs>
+<rect width="512" height="512" fill="url(#bg)"/>
+<g fill="#ffd34d" opacity=".22">
+<circle cx="70" cy="90" r="10"/><circle cx="450" cy="120" r="8"/><circle cx="420" cy="60" r="5"/><circle cx="95" cy="190" r="6"/><circle cx="440" cy="230" r="6"/>
+</g>
+<!-- robe / body -->
+<path d="M96 512 C100 400 160 345 256 340 C352 345 412 400 416 512 Z" fill="url(#robe)"/>
+<path d="M256 342 L210 512 H302 Z" fill="#f2c14e"/>
+<path d="M256 342 L226 512 H286 Z" fill="#c8102e"/>
+<path d="M150 420 C190 440 322 440 362 420" stroke="url(#gold)" stroke-width="10" fill="none" stroke-linecap="round"/>
+<!-- sleeves holding ingot -->
+<ellipse cx="190" cy="455" rx="62" ry="40" fill="#b5121f"/>
+<ellipse cx="322" cy="455" rx="62" ry="40" fill="#b5121f"/>
+<!-- gold ingot -->
+<path d="M176 432 C200 452 312 452 336 432 L322 478 C300 492 212 492 190 478 Z" fill="url(#gold)" stroke="#a66f00" stroke-width="4"/>
+<ellipse cx="256" cy="430" rx="46" ry="22" fill="url(#gold)" stroke="#a66f00" stroke-width="4"/>
+<ellipse cx="256" cy="424" rx="26" ry="9" fill="#fff3b8" opacity=".7"/>
+<!-- neck / face -->
+<circle cx="256" cy="250" r="92" fill="#f7c9a0"/>
+<ellipse cx="166" cy="262" rx="16" ry="24" fill="#f0b88a"/>
+<ellipse cx="346" cy="262" rx="16" ry="24" fill="#f0b88a"/>
+<!-- cheeks -->
+<circle cx="205" cy="280" r="17" fill="#f28c7c" opacity=".55"/>
+<circle cx="307" cy="280" r="17" fill="#f28c7c" opacity=".55"/>
+<!-- eyes smiling -->
+<path d="M206 248 q18 -16 36 0" stroke="#2a1a14" stroke-width="7" fill="none" stroke-linecap="round"/>
+<path d="M270 248 q18 -16 36 0" stroke="#2a1a14" stroke-width="7" fill="none" stroke-linecap="round"/>
+<path d="M200 222 q22 -14 44 -4" stroke="#2a1a14" stroke-width="6" fill="none" stroke-linecap="round"/>
+<path d="M268 218 q22 -10 44 4" stroke="#2a1a14" stroke-width="6" fill="none" stroke-linecap="round"/>
+<!-- nose -->
+<ellipse cx="256" cy="272" rx="13" ry="10" fill="#eaa77c"/>
+<!-- mouth -->
+<path d="M230 300 q26 26 52 0 z" fill="#8a1d1d"/>
+<!-- mustache -->
+<path d="M256 290 C232 282 206 292 186 318 C214 304 236 302 256 298 C276 302 298 304 326 318 C306 292 280 282 256 290 Z" fill="#1d1412"/>
+<!-- beard -->
+<path d="M240 322 C242 350 248 372 256 392 C264 372 270 350 272 322 C262 328 250 328 240 322 Z" fill="#1d1412"/>
+<!-- hat -->
+<path d="M168 196 C170 130 210 104 256 104 C302 104 342 130 344 196 Z" fill="#1d1412"/>
+<rect x="164" y="186" width="184" height="26" rx="10" fill="url(#gold)"/>
+<circle cx="256" cy="199" r="16" fill="#c8102e" stroke="url(#gold)" stroke-width="5"/>
+<path d="M226 104 C230 74 282 74 286 104 Z" fill="#1d1412"/>
+<!-- hat wings -->
+<path d="M168 178 C130 170 96 160 70 150 C76 168 96 190 168 200 Z" fill="#1d1412"/>
+<path d="M344 178 C382 170 416 160 442 150 C436 168 416 190 344 200 Z" fill="#1d1412"/>
+<ellipse cx="74" cy="156" rx="14" ry="10" fill="url(#gold)"/>
+<ellipse cx="438" cy="156" rx="14" ry="10" fill="url(#gold)"/>
+</svg>
