@@ -136,7 +136,7 @@ td.n{font-weight:800;font-size:17px}
 
 <section id="du-doan" hidden>
 <h2 id="pdTitle">Gợi ý lô cho những ngày tới</h2>
-<p class="note">Điểm số trộn 4 cách tính: tần suất gần đây, cùng thứ trong tuần, nhịp gan và bạc nhớ. Trọng số tự điều chỉnh sau mỗi kỳ (xem mục Tự học). Đây là thống kê quá khứ, không phải lời hứa trúng.</p>
+<p class="note">Điểm số trộn 4 cách tính: tần suất gần đây, cùng thứ trong tuần, nhịp gan và đầu × đuôi nóng. Trọng số tự điều chỉnh sau mỗi kỳ (xem mục Tự học). Đây là thống kê quá khứ, không phải lời hứa trúng.</p>
 <div class="ctrl">
 <div><label for="start">Ngày bắt đầu</label><input id="start" type="date"></div>
 <div><label>Số ngày dự đoán</label><div class="chips" id="kChips"></div></div>
@@ -198,20 +198,27 @@ td.n{font-weight:800;font-size:17px}
 <h3 style="margin-top:22px">Nhật ký 30 kỳ gần nhất</h3>
 <div class="scroll"><table><thead><tr><th>Ngày</th><th>Dàn 10 số đã dự đoán</th><th>Trúng</th><th>Bừa</th></tr></thead><tbody id="logT"></tbody></table></div>
 <p class="note" style="margin-top:12px" id="lHonest"></p>
-<h3 style="margin-top:22px">Kết quả nghiên cứu: 12 cách chọn số trên 1.500 kỳ (12/2022 đến 12/2026)</h3>
-<p class="note">Mỗi cách chỉ dùng dữ liệu trước ngày quay để chọn 10 số. Chọn bừa trung bình trúng 2,38/10. “Độ tin” trên 2 mới bắt đầu đáng chú ý, và không cách nào đạt mức đó.</p>
-<div class="scroll"><table><thead><tr><th>Cách chọn</th><th>Trúng / 10</th><th>Độ tin</th><th>Dàn 5 có số về</th></tr></thead><tbody>
-<tr><td>Nhịp gan</td><td>2,43</td><td>+1,6</td><td>76%</td></tr>
-<tr><td>Cùng thứ trong tuần</td><td>2,41</td><td>+0,9</td><td>75%</td></tr>
-<tr><td>Nóng 90 / 365 kỳ</td><td>2,40</td><td>+0,7</td><td>74–76%</td></tr>
-<tr><td>Gan lâu nhất</td><td>2,40</td><td>+0,5</td><td>75%</td></tr>
-<tr><td>Lô vừa về</td><td>2,40</td><td>+0,5</td><td>75%</td></tr>
-<tr><td>Lô rơi hôm trước</td><td>2,39</td><td>+0,4</td><td>74%</td></tr>
-<tr><td>Nóng 30 kỳ</td><td>2,39</td><td>+0,3</td><td>77%</td></tr>
-<tr><td>Lạnh 90 kỳ</td><td>2,38</td><td>+0,1</td><td>74%</td></tr>
-<tr><td>Hồi quy học máy (8 đặc trưng)</td><td>2,36</td><td>−0,6</td><td>75%</td></tr>
-<tr><td>Bạc nhớ</td><td>2,31</td><td>−2,0</td><td>73%</td></tr>
-<tr><td>Chọn bừa (lý thuyết)</td><td>2,38</td><td>0</td><td>74%</td></tr>
+<h3 style="margin-top:22px">Kết quả nghiên cứu: 21 cách chọn số, kiểm chứng trên 1.500 kỳ (12/2022 đến 12/2026)</h3>
+<p class="note">Mỗi cách chỉ dùng dữ liệu trước ngày quay để chọn 10 số. Chọn bừa trung bình trúng 2,38/10. “Độ tin” từ +2 trở lên mới đáng chú ý. Cách nào vượt mức này còn được thử lại trên 4 giai đoạn 2006 đến 2022.</p>
+<div class="scroll"><table><thead><tr><th>Cách chọn</th><th>Trúng / 10</th><th>Độ tin</th><th>Kiểm lại 2006–2022</th></tr></thead><tbody>
+<tr><td><b>Đầu × đuôi nóng</b> (đang dùng)</td><td>2,46</td><td>+2,2</td><td>Dương 3/4 giai đoạn, nhỉnh khoảng 2%</td></tr>
+<tr><td>Chu kỳ 7 ngày</td><td>2,46</td><td>+2,4</td><td>Không lặp lại, do may</td></tr>
+<tr><td>Nhịp gan (đang dùng)</td><td>2,43</td><td>+1,6</td><td>—</td></tr>
+<tr><td>Cùng thứ trong tuần (đang dùng)</td><td>2,41</td><td>+0,9</td><td>—</td></tr>
+<tr><td>Lô từ đề hôm trước</td><td>2,41</td><td>+1,0</td><td>—</td></tr>
+<tr><td>Nóng 90 / 365 kỳ</td><td>2,40</td><td>+0,7</td><td>—</td></tr>
+<tr><td>Tổng (chạm) nóng</td><td>2,40</td><td>+0,7</td><td>—</td></tr>
+<tr><td>Gan lâu nhất</td><td>2,40</td><td>+0,5</td><td>—</td></tr>
+<tr><td>Lô rơi, lô vừa về</td><td>2,39–2,40</td><td>+0,4</td><td>—</td></tr>
+<tr><td>Nóng 30 kỳ (đang dùng)</td><td>2,39</td><td>+0,3</td><td>—</td></tr>
+<tr><td>Cầu lô theo vị trí (chạy ≥3 ngày)</td><td>2,39</td><td>+0,2</td><td>—</td></tr>
+<tr><td>Cùng ngày các năm trước</td><td>2,38</td><td>+0,1</td><td>—</td></tr>
+<tr><td>Lạnh 90 kỳ</td><td>2,38</td><td>+0,1</td><td>—</td></tr>
+<tr><td>Cùng ngày trong tháng</td><td>2,37</td><td>−0,2</td><td>—</td></tr>
+<tr><td>Hồi quy học máy (8 đặc trưng)</td><td>2,36</td><td>−0,6</td><td>—</td></tr>
+<tr><td>Bóng của lô hôm trước</td><td>2,35</td><td>−0,9</td><td>—</td></tr>
+<tr><td>Bạc nhớ (đã bỏ khỏi bộ tự học)</td><td>2,31</td><td>−2,0</td><td>—</td></tr>
+<tr><td>Chọn bừa</td><td>2,38</td><td>0</td><td>—</td></tr>
 </tbody></table></div>
 </section>
 
@@ -282,7 +289,7 @@ function build(){
 }
 const hz=g=>HZ[Math.min(G,Math.max(1,g))];
 
-const MN=['Tần suất gần đây','Cùng thứ trong tuần','Nhịp gan','Bạc nhớ hôm trước'];
+const MN=['Tần suất gần đây','Cùng thứ trong tuần','Nhịp gan','Đầu × đuôi nóng'];
 let WT=[.25,.25,.25,.25],LRN=null,LKEY='';
 function comps(i,w,j,last){
   const W=Math.min(st.W,i),A=30,pr=new Float64Array(100),pw=new Float64Array(100),ph=new Float64Array(100),pb=new Float64Array(100).fill(BASE),cw=new Float64Array(100);let nw=0;
@@ -291,12 +298,9 @@ function comps(i,w,j,last){
     const c=CUM[i*100+x]-CUM[(i-W)*100+x];pr[x]=(c+A*BASE)/(W+A);pw[x]=(cw[x]+A*BASE)/(nw+A);
     const g=last[x]<0?G:i-last[x]+j;ph[x]=hz(g);
   }
-  if(j===0&&i>=2){
-    const S=[];for(let x=0;x<100;x++)if(AP[(i-1)*100+x])S.push(x);
-    const nx=new Float64Array(100);let n=0;
-    for(let k=Math.max(0,i-731);k<i-1;k++){let m=0;for(const x of S)m+=AP[k*100+x];if(!m)continue;n+=m;const o=(k+1)*100;for(let y=0;y<100;y++)if(AP[o+y])nx[y]+=m}
-    for(let y=0;y<100;y++)pb[y]=(nx[y]+200*BASE)/(n+200);
-  }
+  {const hd=new Float64Array(10),tl=new Float64Array(10);let n=0;
+    for(let k=Math.max(0,i-60);k<i;k++)for(const x of D[k].lo){hd[Math.floor(x/10)]++;tl[x%10]++;n++}
+    const m=n/10||1;for(let x=0;x<100;x++)pb[x]=BASE*(hd[Math.floor(x/10)]/m)*(tl[x%10]/m);}
   return[pr,pw,ph,pb];
 }
 function mix(cs,wt){const o=new Float64Array(100);for(let m=0;m<4;m++)for(let x=0;x<100;x++)o[x]+=wt[m]*cs[m][x];return o}
