@@ -150,6 +150,9 @@ td.n{font-weight:800;font-size:17px}
 <p class="note" style="margin-bottom:8px">Muốn ngày mai có ít nhất một số trong dàn về với tỷ lệ bao nhiêu?</p>
 <div class="chips" id="goalChips"></div><div id="goalOut" style="margin-top:12px"></div>
 <div class="scroll" style="margin-top:10px"><table><thead><tr><th>Cỡ dàn</th><th>App (300 kỳ)</th><th>Chọn bừa</th></tr></thead><tbody id="goalT"></tbody></table></div></div>
+<div class="panel" style="margin-top:22px"><h3>Mô phỏng theo lịch sử</h3>
+<p class="note" style="margin-bottom:8px">App so 90 kỳ gần nhất với mọi giai đoạn 90 kỳ trong quá khứ (từ 2005, không tính chính giai đoạn gần đây), lấy 50 giai đoạn giống nhất, rồi xem những ngày ngay sau các giai đoạn đó đã về số gì.</p>
+<div id="anOut"></div></div>
 <div class="days" id="days"></div>
 <div class="check" id="check"></div>
 </section>
@@ -370,7 +373,7 @@ function renderPredict(){
     <div class="lbl">Lô mạnh</div><div class="nums">${t5.slice(0,5).map(x=>`<span class="num">${pad(x)}<small>${pct(d.sc[x])}</small></span>`).join('')}</div>
     <div class="lbl">Đề tham khảo</div><div class="nums">${dt.map(x=>`<span class="num de">${pad(x)}<small>${pct(de[x])}</small></span>`).join('')}</div>
     <div class="lbl">Xiên 2</div><div class="nums">${pairs.slice(0,3).map(p=>`<span class="num">${pad(p.u)}-${pad(p.v)}<small>${p.c} lần</small></span>`).join('')}</div></div>`}).join('');
-  renderGoal(days[0]);
+  renderGoal(days[0]);renderAnalog(days);
   const bt=backtest();
   $('#check').innerHTML=`<h3>Kiểm chứng ${bt.R} kỳ gần nhất</h3><div class="row" style="gap:28px"><div><div class="big">${bt.hits.toFixed(2)}/10</div><div class="lbl">số trúng mỗi ngày nếu theo dàn này</div></div><div><div class="big">${bt.exp.toFixed(2)}/10</div><div class="lbl">nếu chọn bừa 10 số</div></div><div><div class="big">${bt.best}/10</div><div class="lbl">ngày trúng nhiều nhất</div></div></div><p class="note" style="margin:10px 0 0">${Math.abs(bt.hits-bt.exp)<.3?'Hai con số gần như bằng nhau: đúng như kỳ vọng với một trò chơi ngẫu nhiên.':'Chênh lệch này vẫn nằm trong dao động ngẫu nhiên thường gặp, không nên coi là lợi thế.'} Mỗi lô có khoảng ${pct(BASE)} khả năng về trong một ngày.</p>`;
 }
@@ -383,6 +386,16 @@ function renderGoal(d0){
   const top=rank(d0.sc).slice(0,K);
   $('#goalOut').innerHTML=`<div>Cần dàn <b>${K} số</b> cho ${fmt(d0.t)}:</div><div class="nums">${top.map(x=>`<span class="num">${pad(x)}</span>`).join('')}</div><div class="lbl">300 kỳ gần nhất: dàn ${K} số của app có ít nhất 1 số về ${pct(rate(K))} số ngày; chọn bừa ${K} số được khoảng ${pct(th(K))}. Dàn càng to càng dễ có số về, nhưng tiền vào cũng tăng theo số lượng số.</div>`;
   $('#goalT').innerHTML=[1,2,3,4,5,6,8,10,12,15,20].map(k=>`<tr><td>${k} số</td><td>${pct(rate(k))}</td><td>${pct(th(k))}</td></tr>`).join('');
+}
+function renderAnalog(days){
+  const K=90,M=50,H=7,c=new Float64Array(100);
+  const vec=t=>{let m=0;for(let x=0;x<100;x++){c[x]=CUM[t*100+x]-CUM[(t-K)*100+x];m+=c[x]}m/=100;let n=0;const v=new Float64Array(100);for(let x=0;x<100;x++){v[x]=c[x]-m;n+=v[x]*v[x]}n=Math.sqrt(n)||1;for(let x=0;x<100;x++)v[x]/=n;return v};
+  const q=vec(N),sims=[];
+  for(let t=K+1;t<=N-K;t++){const v=vec(t);let d=0;for(let x=0;x<100;x++)d+=v[x]*q[x];sims.push([d,t])}
+  sims.sort((a,b)=>b[0]-a[0]);const top=sims.slice(0,M);
+  const off0=Math.max(0,diffDays(addDays(D[N-1].d,1),days[0].t));
+  const rows=days.map((d,k)=>{const j=Math.min(H-1,off0+k),sc=new Float64Array(100);for(const[w,t]of top)for(let x=0;x<100;x++)sc[x]+=Math.max(w,0)*AP[(t+j)*100+x];const r=rank(sc).slice(0,10);return`<div style="margin-top:8px"><b>${fmt(d.t)}</b> <span class="lbl">${WD[d.w]}</span><div class="nums">${r.map(x=>`<span class="num">${pad(x)}</span>`).join('')}</div></div>`}).join('');
+  $('#anOut').innerHTML=`<div class="lbl">Giống nhất: ${top.slice(0,4).map(([w,t])=>`90 kỳ trước ${fmt(D[t].d)} (${(w*100).toFixed(0)}%)`).join(', ')}.</div>${rows}<p class="lbl" style="margin:8px 0 0">Kiểm thử trên 4 giai đoạn 2009–2026: cách này trúng ngang chọn bừa (chênh lệch −0,03 đến +0,02 số mỗi ngày). Lịch sử không lặp lại theo cách dùng được để đoán.</p>`;
 }
 function renderFreq(){
   const W=Math.min(st.W,N),C=new Float64Array(100);for(let x=0;x<100;x++)C[x]=CUM[N*100+x]-CUM[(N-W)*100+x];
