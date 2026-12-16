@@ -137,7 +137,7 @@ td.n{font-weight:800;font-size:17px}
 
 <section id="du-doan" hidden>
 <h2 id="pdTitle">Gợi ý lô cho những ngày tới</h2>
-<p class="note">Điểm số trộn 4 cách tính: tần suất gần đây, cùng thứ trong tuần, nhịp gan và đầu × đuôi nóng. Trọng số tự điều chỉnh sau mỗi kỳ (xem mục Tự học). Đây là thống kê quá khứ, không phải lời hứa trúng.</p>
+<p class="note">Điểm số theo <b>đầu × đuôi nóng 60 kỳ</b>, cách duy nhất nhỉnh hơn chọn bừa trong nghiên cứu 20 năm (khoảng 2%). Phần trăm là xác suất thật đã kiểm chứng: mỗi lô chỉ khoảng 24–25% mỗi ngày. Đây là thống kê quá khứ, không phải lời hứa trúng.</p>
 <div class="ctrl">
 <div><label for="start">Ngày bắt đầu</label><input id="start" type="date"></div>
 <div><label>Số ngày dự đoán</label><div class="chips" id="kChips"></div></div>
@@ -200,8 +200,8 @@ td.n{font-weight:800;font-size:17px}
 </section>
 
 <section id="tu-hoc" hidden>
-<h2 id="lTitle">Tự học sau mỗi kỳ quay</h2>
-<p class="note">Sau mỗi kỳ, app so dàn 10 số đã dự đoán với kết quả thật, chấm điểm từng cách tính, rồi tăng trọng số cho cách vừa trúng nhiều hơn và giảm cho cách trúng ít hơn. Kỳ mới được thêm vào là app học lại ngay.</p>
+<h2 id="lTitle">Cách app chấm điểm</h2>
+<p class="note">Từ 16/12/2026 app không còn “tự học” đổi trọng số mỗi ngày: kiểm chứng cho thấy việc đổi trọng số chỉ chạy theo may rủi. App dùng duy nhất cách đã đứng vững qua 20 năm dữ liệu là <b>đầu × đuôi nóng 60 kỳ</b>, và hiện xác suất đã co về mức thật (khoảng 24–25% mỗi lô mỗi ngày, mức chung 23,8%).</p>
 <div class="two">
 <div class="panel"><h3>Trọng số hiện tại</h3><div class="bars" id="wBars"></div><p class="lbl" style="margin:10px 0 0" id="wNote"></p></div>
 <div class="panel"><h3 id="accTitle">Độ trúng trung bình 30 kỳ</h3><div class="fig" id="accFig" style="min-height:220px"></div><div class="legend"><span style="color:var(--red);font-weight:700">― App</span><span>- - Chọn bừa</span></div></div>
@@ -209,27 +209,26 @@ td.n{font-weight:800;font-size:17px}
 <h3 style="margin-top:22px">Nhật ký 30 kỳ gần nhất</h3>
 <div class="scroll"><table><thead><tr><th>Ngày</th><th>Dàn 10 số đã dự đoán</th><th>Trúng</th><th>Bừa</th></tr></thead><tbody id="logT"></tbody></table></div>
 <p class="note" style="margin-top:12px" id="lHonest"></p>
-<h3 style="margin-top:22px">Kết quả nghiên cứu: 21 cách chọn số, kiểm chứng trên 1.500 kỳ (12/2022 đến 12/2026)</h3>
-<p class="note">Mỗi cách chỉ dùng dữ liệu trước ngày quay để chọn 10 số. Chọn bừa trung bình trúng 2,38/10. “Độ tin” từ +2 trở lên mới đáng chú ý. Cách nào vượt mức này còn được thử lại trên 4 giai đoạn 2006 đến 2022.</p>
-<div class="scroll"><table><thead><tr><th>Cách chọn</th><th>Trúng / 10</th><th>Độ tin</th><th>Kiểm lại 2006–2022</th></tr></thead><tbody>
-<tr><td><b>Đầu × đuôi nóng</b> (đang dùng)</td><td>2,46</td><td>+2,2</td><td>Dương 3/4 giai đoạn, nhỉnh khoảng 2%</td></tr>
-<tr><td>Chu kỳ 7 ngày</td><td>2,46</td><td>+2,4</td><td>Không lặp lại, do may</td></tr>
-<tr><td>Nhịp gan (đang dùng)</td><td>2,43</td><td>+1,6</td><td>—</td></tr>
-<tr><td>Cùng thứ trong tuần (đang dùng)</td><td>2,41</td><td>+0,9</td><td>—</td></tr>
-<tr><td>Lô từ đề hôm trước</td><td>2,41</td><td>+1,0</td><td>—</td></tr>
-<tr><td>Nóng 90 / 365 kỳ</td><td>2,40</td><td>+0,7</td><td>—</td></tr>
-<tr><td>Tổng (chạm) nóng</td><td>2,40</td><td>+0,7</td><td>—</td></tr>
-<tr><td>Gan lâu nhất</td><td>2,40</td><td>+0,5</td><td>—</td></tr>
-<tr><td>Lô rơi, lô vừa về</td><td>2,39–2,40</td><td>+0,4</td><td>—</td></tr>
-<tr><td>Nóng 30 kỳ (đang dùng)</td><td>2,39</td><td>+0,3</td><td>—</td></tr>
-<tr><td>Cầu lô theo vị trí (chạy ≥3 ngày)</td><td>2,39</td><td>+0,2</td><td>—</td></tr>
-<tr><td>Cùng ngày các năm trước</td><td>2,38</td><td>+0,1</td><td>—</td></tr>
-<tr><td>Lạnh 90 kỳ</td><td>2,38</td><td>+0,1</td><td>—</td></tr>
-<tr><td>Cùng ngày trong tháng</td><td>2,37</td><td>−0,2</td><td>—</td></tr>
-<tr><td>Hồi quy học máy (8 đặc trưng)</td><td>2,36</td><td>−0,6</td><td>—</td></tr>
-<tr><td>Bóng của lô hôm trước</td><td>2,35</td><td>−0,9</td><td>—</td></tr>
-<tr><td>Bạc nhớ (đã bỏ khỏi bộ tự học)</td><td>2,31</td><td>−2,0</td><td>—</td></tr>
-<tr><td>Chọn bừa</td><td>2,38</td><td>0</td><td>—</td></tr>
+<h3 style="margin-top:22px">Nghiên cứu 10 năm: 30 cách chọn số, kiểm chứng trên 3.936 kỳ (01/2016 đến 15/12/2026)</h3>
+<p class="note">Mỗi cách chỉ dùng dữ liệu trước ngày quay để chọn 10 số. Chọn bừa trung bình trúng 2,38/10. Vì thử tới 30 cách nên phải có “độ tin” từ +3 trở lên mới loại được may rủi, và cách đó còn phải đúng lại trên 10 năm trước (2006–2015). Chỉ <b>đầu × đuôi 60 kỳ</b> đúng ở cả hai giai đoạn, nhưng lợi thế chỉ khoảng 0,05 số mỗi ngày (2%), nhỏ hơn nhiều phần lời của nhà cái. Nguyên nhân có thể là bộ bi quay hơi lệch một chữ số trong một thời gian (ví dụ năm 2024 đuôi 2 về nhiều hơn 11%).</p>
+<div class="scroll"><table><thead><tr><th>Cách chọn</th><th>Trúng / 10</th><th>Độ tin 2016–26</th><th>Độ tin 2006–15</th><th>Năm thắng bừa</th></tr></thead><tbody>
+<tr><td><b>Đầu × đuôi nóng 60 kỳ</b> (đang dùng)</td><td>2,43</td><td>+2,3</td><td>+2,5</td><td>9/11</td></tr>
+<tr><td>Đầu × đuôi nóng 14 kỳ</td><td>2,46</td><td>+3,7</td><td>+1,6</td><td>9/11</td></tr>
+<tr><td>Nóng 7 kỳ</td><td>2,43</td><td>+2,1</td><td>—</td><td>8/11</td></tr>
+<tr><td>Nóng 14 kỳ</td><td>2,43</td><td>+2,1</td><td>—</td><td>7/11</td></tr>
+<tr><td>Lạnh 730 kỳ</td><td>2,42</td><td>+1,6</td><td>—</td><td>7/11</td></tr>
+<tr><td>Nóng 30 kỳ</td><td>2,41</td><td>+1,6</td><td>—</td><td>6/11</td></tr>
+<tr><td>Bạc nhớ (lô hôm qua kéo lô nào)</td><td>2,41</td><td>+1,4</td><td>—</td><td>8/11</td></tr>
+<tr><td>Bộ 4 cách cũ trộn đều (app trước đây)</td><td>2,42</td><td>+2,0</td><td>+1,1</td><td>—</td></tr>
+<tr><td>Hồi quy học máy 9 đặc trưng</td><td>2,40</td><td>+0,9</td><td>—</td><td>—</td></tr>
+<tr><td>Lô rơi (hôm qua về)</td><td>2,40</td><td>+1,0</td><td>—</td><td>6/11</td></tr>
+<tr><td>Cùng thứ trong tuần</td><td>2,39</td><td>+0,2</td><td>—</td><td>5/11</td></tr>
+<tr><td>Gan lâu nhất (lô khan)</td><td>2,38</td><td>0,0</td><td>—</td><td>6/11</td></tr>
+<tr><td>Nhịp gan</td><td>2,37</td><td>−0,4</td><td>—</td><td>5/11</td></tr>
+<tr><td>Nóng 365 / 730 kỳ</td><td>2,35–2,36</td><td>−1,1 / −1,7</td><td>—</td><td>4/11</td></tr>
+<tr><td>Bạc nhớ cách 2 ngày</td><td>2,32</td><td>−3,2</td><td>−0,5</td><td>2/11</td></tr>
+<tr><td>Đề: 10 số theo đầu × đuôi</td><td>10,2% (bừa 10%)</td><td>+0,4</td><td>+0,2</td><td>—</td></tr>
+<tr><td>Chọn bừa</td><td>2,38</td><td>0</td><td>0</td><td>—</td></tr>
 </tbody></table></div>
 </section>
 
@@ -301,7 +300,10 @@ function build(){
 const hz=g=>HZ[Math.min(G,Math.max(1,g))];
 
 const MN=['Tần suất gần đây','Cùng thứ trong tuần','Nhịp gan','Đầu × đuôi nóng'];
-let WT=[.25,.25,.25,.25],LRN=null,LKEY='';
+let WT=[0,0,0,1],LRN=null,LKEY='';
+// Nghiên cứu 20 năm (2006–2026): chỉ đầu × đuôi 60 kỳ nhỉnh hơn chọn bừa ở cả hai giai đoạn; các cách khác là nhiễu.
+// CAL co xác suất về mức thật: top 10 của mô hình về 24,3% so với nền 23,8%, không phải 28% như số thô.
+const CAL=.1;
 function comps(i,w,j,last){
   const W=Math.min(st.W,i),A=30,pr=new Float64Array(100),pw=new Float64Array(100),ph=new Float64Array(100),pb=new Float64Array(100).fill(BASE),cw=new Float64Array(100);let nw=0;
   for(let k=i-1;k>=0&&nw<52;k--)if(D[k].wd===w){nw++;for(let x=0;x<100;x++)cw[x]+=AP[k*100+x]}
@@ -311,7 +313,7 @@ function comps(i,w,j,last){
   }
   {const hd=new Float64Array(10),tl=new Float64Array(10);let n=0;
     for(let k=Math.max(0,i-60);k<i;k++)for(const x of D[k].lo){hd[Math.floor(x/10)]++;tl[x%10]++;n++}
-    const m=n/10||1;for(let x=0;x<100;x++)pb[x]=BASE*(hd[Math.floor(x/10)]/m)*(tl[x%10]/m);}
+    const m=n/10||1;for(let x=0;x<100;x++)pb[x]=BASE*(1+CAL*((hd[Math.floor(x/10)]/m)*(tl[x%10]/m)-1));}
   return[pr,pw,ph,pb];
 }
 function mix(cs,wt){const o=new Float64Array(100);for(let m=0;m<4;m++)for(let x=0;x<100;x++)o[x]+=wt[m]*cs[m][x];return o}
@@ -320,16 +322,13 @@ function learn(){
   const key=N+':'+st.W+':'+D[N-1].d;if(LRN&&LKEY===key)return LRN;
   const R=Math.min(300,N-800),s=N-R,last=new Int32Array(100).fill(-1);
   for(let i=0;i<s;i++)for(let x=0;x<100;x++)if(AP[i*100+x])last[x]=i;
-  let wt=[.25,.25,.25,.25];const log=[],eta=.12;
+  const wt=[0,0,0,1],log=[];
   for(let i=s;i<N;i++){
     const cs=comps(i,D[i].wd,0,last),sc=mix(cs,wt),r20=rank(sc).slice(0,20),top=r20.slice(0,10);
     let h=0;for(const x of top)h+=AP[i*100+x];
     let a=0;for(let x=0;x<100;x++)a+=AP[i*100+x];
     const hm=cs.map(c=>{let q=0;for(const x of rank(c).slice(0,10))q+=AP[i*100+x];return q});
     log.push({i,top,r20,h,exp:a/10,wt:wt.slice(),hm});
-    const mean=hm.reduce((p,q)=>p+q,0)/4;
-    wt=wt.map((v,m)=>v*Math.exp(eta*(hm[m]-mean)));let z=wt.reduce((p,q)=>p+q,0);
-    wt=wt.map(v=>.92*v/z+.02);
     for(let x=0;x<100;x++)if(AP[i*100+x])last[x]=i;
   }
   WT=wt;LKEY=key;LRN={R,log,wt};return LRN;
@@ -491,7 +490,7 @@ function renderResult(){
 function renderLearn(){
   const L=learn(),log=L.log,wt=L.wt,old=log.length>30?log[log.length-30].wt:log[0].wt,mx=Math.max(...wt);
   $('#wBars').innerHTML=wt.map((v,m)=>`<div class="bar" style="grid-template-columns:9.5em minmax(0,1fr) max-content"><span>${MN[m]}</span><div class="t"><span style="width:${(v/mx*100).toFixed(1)}%"></span></div><div class="v" style="min-width:5em">${(v*100).toFixed(0)}% <span class="lbl">${v>old[m]+.005?'▲':v<old[m]-.005?'▼':'='}</span></div></div>`).join('');
-  $('#wNote').textContent='Mũi tên so với 30 kỳ trước. Học trên '+L.R+' kỳ gần nhất.';
+  $('#wNote').textContent='Trọng số cố định theo nghiên cứu 20 năm, không đổi theo may rủi từng ngày.';
   const r30=log.slice(-30);let h=0,e=0;for(const r of r30){h+=r.h;e+=r.exp}
   $('#accTitle').textContent='Độ trúng trung bình 30 kỳ: app '+(h/r30.length).toFixed(2)+', bừa '+(e/r30.length).toFixed(2);
   const roll=[],K=30;for(let k=K;k<=log.length;k++){let a=0,b=0;for(let q=k-K;q<k;q++){a+=log[q].h;b+=log[q].exp}roll.push([a/K,b/K])}
@@ -505,7 +504,7 @@ function renderLearn(){
   ro.disconnect();ro.observe(s);draw();
   $('#logT').innerHTML=log.slice(-30).reverse().map(r=>{const set=new Set(D[r.i].lo);return`<tr><td style="white-space:nowrap">${fmt(D[r.i].d)}</td><td>${r.top.map(x=>set.has(x)?`<span class="hit">${pad(x)}</span>`:`<span class="miss">${pad(x)}</span>`).join(' ')}</td><td><b>${r.h}</b></td><td>${r.exp.toFixed(1)}</td></tr>`}).join('');
   let ah=0,ae=0;for(const r of log){ah+=r.h;ae+=r.exp}
-  $('#lHonest').textContent=`Nói thật: trên ${log.length} kỳ, app trúng trung bình ${(ah/log.length).toFixed(2)}/10 số mỗi ngày, chọn bừa được ${(ae/log.length).toFixed(2)}/10. Xổ số quay ngẫu nhiên nên việc học chỉ giúp app bám theo cách tính đang “gặp may” gần đây; nó không thể làm dự đoán chính xác hơn thật sự. Số đỏ là số đã về.`;
+  $('#lHonest').textContent=`Nói thật: trên ${log.length} kỳ, app trúng trung bình ${(ah/log.length).toFixed(2)}/10 số mỗi ngày, chọn bừa được ${(ae/log.length).toFixed(2)}/10. Xổ số gần như ngẫu nhiên: ngày trúng 5–6 số hay 0–1 số đều là dao động bình thường, cách tốt nhất tìm được cũng chỉ nhỉnh hơn bừa khoảng 2%. Số đỏ là số đã về.`;
 }
 const R={'lich-su':renderHist,'du-doan':renderPredict,'tu-hoc':renderLearn,'tan-suat':renderFreq,'lo-gan':renderGan,'cap-so':renderPairs,'ket-qua':renderResult};
 function show(t){
